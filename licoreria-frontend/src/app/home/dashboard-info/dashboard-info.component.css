@@ -314,7 +314,6 @@
 .dashboard-header {
 	min-height: 124px;
 	padding: 30px 42px;
-	border: 1px solid #e5e7ef;
 	border-radius: 16px;
 	 background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
 
@@ -340,7 +339,7 @@
 .kpi-card:nth-child(2) { animation-delay: .04s; }.kpi-card:nth-child(3) { animation-delay: .08s; }.kpi-card:nth-child(4) { animation-delay: .12s; }
 .kpi-icon { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
 .kpi-card:hover .kpi-icon, .kpi-card:focus-visible .kpi-icon { transform: scale(1.07); box-shadow: 0 10px 22px rgba(79, 70, 229, .14); }
-.dashboard-header { min-height: 124px; padding: 30px 42px; border: 1px solid #e5e7ef; border-radius: 16px;  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); text-align: left; }
+.dashboard-header { min-height: 124px; padding: 30px 42px;  border-radius: 16px;  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); text-align: left; }
 .dashboard-header h1 { color: #fff	; font-size: clamp(1.7rem, 3vw, 2.35rem); }
 .dashboard-header p { color: var(--muted); font-size: .98rem; }
 .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 14px; margin-bottom: 28px; }
@@ -926,4 +925,289 @@
 	}
 	.product-panel-controls { align-items: stretch; }
 	.product-search { width: 100%; }
+}
+
+:host-context(.dark) {
+	--primary: var(--dark-accent, #7474e6);
+	--primary-strong: #c4c4ff;
+	--primary-dark: #c4c4ff;
+	--primary-soft: rgba(116, 116, 230, .16);
+	--primary-hover: #8585ef;
+	--success: #10b981;
+	--warning: #f59e0b;
+	--danger: #ef4444;
+	--ink: var(--dark-text-primary, #c9c9c9);
+	--muted: var(--dark-text-secondary, #a6a6a6);
+	--line: var(--dark-border, #363636);
+	--paper: var(--dark-surface, #242424);
+	--surface: var(--dark-background, #181818);
+	--shadow-sm: 0 1px 3px rgba(0, 0, 0, .24);
+	--shadow-md: 0 10px 24px -8px rgba(0, 0, 0, .42);
+}
+
+:host-context(.dark) .dashboard-page {
+	color: var(--ink);
+	background: var(--surface);
+}
+
+:host-context(.dark) .dashboard-header p {
+	color: rgba(255, 255, 255, .86);
+}
+
+:host-context(.dark) .dashboard-store-card,
+:host-context(.dark) .filters-panel,
+:host-context(.dark) .panel,
+:host-context(.dark) .kpi-card,
+:host-context(.dark) .period-controls,
+:host-context(.dark) .report-stat {
+	color: var(--ink);
+	background: var(--paper);
+	border-color: var(--line);
+	box-shadow: var(--shadow-sm);
+}
+
+:host-context(.dark) .dashboard-store-heading h2,
+:host-context(.dark) .panel-title h2,
+:host-context(.dark) .section-heading h2,
+:host-context(.dark) .kpi-card strong,
+:host-context(.dark) .report-stat strong,
+:host-context(.dark) .admin-summary b {
+	color: var(--ink);
+}
+
+:host-context(.dark) .dashboard-store-heading h2 i,
+:host-context(.dark) .period-controls-title i {
+	color: var(--primary);
+}
+
+:host-context(.dark) .dashboard-store-card .currency-picker,
+:host-context(.dark) .panel-title p,
+:host-context(.dark) .section-heading p {
+	color: var(--muted);
+}
+
+:host-context(.dark) .currency-picker select,
+:host-context(.dark) .filter-grid select,
+:host-context(.dark) .filter-grid input,
+:host-context(.dark) .inline-select,
+:host-context(.dark) .multi-filter summary,
+:host-context(.dark) .multi-options,
+:host-context(.dark) .product-search,
+:host-context(.dark) .period-controls .custom-period input,
+:host-context(.dark) .initial-period-controls .custom-period input,
+:host-context(.dark) .executive-period-gate .custom-period input {
+	color: var(--ink);
+	background: var(--dark-surface-raised, #3c3c3c);
+	border-color: var(--line);
+	color-scheme: dark;
+}
+
+:host-context(.dark) .currency-picker select:focus,
+:host-context(.dark) .filter-grid select:focus,
+:host-context(.dark) .filter-grid input:focus,
+:host-context(.dark) .inline-select:focus,
+:host-context(.dark) .multi-filter details[open] summary,
+:host-context(.dark) .product-search:focus-within,
+:host-context(.dark) .period-controls .custom-period input:focus,
+:host-context(.dark) .initial-period-controls .custom-period input:focus,
+:host-context(.dark) .executive-period-gate .custom-period input:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(116, 116, 230, .18);
+}
+
+:host-context(.dark) .multi-options label,
+:host-context(.dark) .product-search input {
+	color: var(--ink);
+}
+
+:host-context(.dark) .multi-options label:hover,
+:host-context(.dark) .bar-row:hover,
+:host-context(.dark) .bar-row.active-selection,
+:host-context(.dark) .day-column:hover,
+:host-context(.dark) .day-column.active-selection,
+:host-context(.dark) .product-row:hover,
+:host-context(.dark) .product-row.active-selection,
+:host-context(.dark) .payment-row:hover,
+:host-context(.dark) .payment-row.active-selection,
+:host-context(.dark) .line-labels button:hover,
+:host-context(.dark) .line-labels button.active-selection,
+:host-context(.dark) .lot-row:hover,
+:host-context(.dark) .profitability-toggle:hover,
+:host-context(.dark) .profitability-toggle:focus-visible {
+	background: rgba(116, 116, 230, .12);
+}
+
+:host-context(.dark) .ghost-button,
+:host-context(.dark) .chip {
+	color: #c4c4ff;
+	background: rgba(116, 116, 230, .16);
+	border-color: rgba(116, 116, 230, .35);
+}
+
+:host-context(.dark) .ghost-button:hover,
+:host-context(.dark) .chip:hover {
+	background: rgba(116, 116, 230, .24);
+}
+
+:host-context(.dark) .chip small {
+	color: #a5a5ff;
+}
+
+:host-context(.dark) .kpi-icon,
+:host-context(.dark) .report-stat-icon {
+	background: rgba(116, 116, 230, .16);
+	color: #a5a5ff;
+}
+
+:host-context(.dark) .accent-sales .kpi-icon,
+:host-context(.dark) .report-stat-sales .report-stat-icon {
+	background: rgba(16, 185, 129, .14);
+	color: #6ee7b7;
+}
+
+:host-context(.dark) .accent-cost .kpi-icon,
+:host-context(.dark) .report-stat-cost .report-stat-icon,
+:host-context(.dark) .report-stat-warning .report-stat-icon {
+	background: rgba(245, 158, 11, .14);
+	color: #fcd34d;
+}
+
+:host-context(.dark) .accent-profit .kpi-icon,
+:host-context(.dark) .report-stat-profit .report-stat-icon {
+	background: rgba(6, 182, 212, .14);
+	color: #67e8f9;
+}
+
+:host-context(.dark) .track,
+:host-context(.dark) .day-track,
+:host-context(.dark) .mini-track,
+:host-context(.dark) .selected-single-bar,
+:host-context(.dark) .stacked-track {
+	background: var(--dark-surface-raised, #3c3c3c);
+}
+
+:host-context(.dark) .track.stacked-track {
+	background: var(--dark-surface-raised, #3c3c3c) !important;
+}
+
+:host-context(.dark) .stacked-remainder,
+:host-context(.dark) .comparison-remainder,
+:host-context(.dark) .remainder-swatch {
+	background: #555;
+}
+
+:host-context(.dark) .comparison-remainder {
+	color: var(--ink);
+}
+
+:host-context(.dark) .line-grid,
+:host-context(.dark) .profit-grid-line {
+	stroke: var(--line);
+}
+
+:host-context(.dark) .sales-point {
+	fill: var(--paper);
+}
+
+:host-context(.dark) .margin-line {
+	stroke: #a6a6a6;
+}
+
+:host-context(.dark) .daily-metric {
+	background: var(--paper);
+	border-color: var(--line);
+}
+
+:host-context(.dark) .product-group,
+:host-context(.dark) .flow-legend,
+:host-context(.dark) .payment-foot {
+	border-color: var(--line);
+}
+
+:host-context(.dark) .lot-list {
+	border-color: rgba(116, 116, 230, .5);
+}
+
+:host-context(.dark) .product-search > i {
+	color: var(--primary);
+}
+
+:host-context(.dark) .risk-row {
+	background: rgba(245, 158, 11, .12);
+	border-color: rgba(245, 158, 11, .35);
+}
+
+:host-context(.dark) .risk-row.critical {
+	background: rgba(239, 68, 68, .12);
+	border-color: rgba(239, 68, 68, .35);
+}
+
+:host-context(.dark) .flow-row {
+	background: var(--paper);
+	border-color: var(--line);
+}
+
+:host-context(.dark) .flow-row:hover .flow-metric {
+	background: rgba(60, 60, 60, .7);
+}
+
+:host-context(.dark) .admin-summary div,
+:host-context(.dark) .admin-cost-row {
+	background: var(--paper);
+	border-color: var(--line);
+}
+
+:host-context(.dark) .history-window-note {
+	background: rgba(245, 158, 11, .12);
+	color: #fcd34d;
+}
+
+:host-context(.dark) .history-window-note button {
+	background: var(--dark-surface-raised, #3c3c3c);
+	border-color: rgba(245, 158, 11, .4);
+	color: #fcd34d;
+}
+
+:host-context(.dark) .period-controls button {
+	background: var(--dark-surface-raised, #3c3c3c);
+	border-color: var(--line);
+	color: var(--ink);
+}
+
+:host-context(.dark) .period-controls button:hover,
+:host-context(.dark) .period-controls button.active-period,
+:host-context(.dark) .custom-period.active-custom {
+	background: rgba(116, 116, 230, .16);
+	border-color: var(--primary);
+	color: #c4c4ff;
+}
+
+:host-context(.dark) .custom-period {
+	background: var(--surface);
+	border-color: var(--line);
+}
+
+:host-context(.dark) .report-period {
+	background: rgba(116, 116, 230, .16);
+	border-color: rgba(116, 116, 230, .35);
+	color: #c4c4ff;
+}
+
+.dashboard-header-copy {
+	display: grid;
+	gap: 7px;
+	min-width: 0;
+}
+
+.dashboard-header-copy h1 {
+	justify-content: flex-start;
+}
+
+.dashboard-header-copy .dashboard-subtitle {
+	margin: 0;
+	color: #fff;
+	font-size: clamp(.82rem, 1.15vw, .98rem);
+	font-weight: 500;
+	line-height: 1.4;
+	opacity: .92;
 }

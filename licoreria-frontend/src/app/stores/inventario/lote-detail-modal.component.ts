@@ -112,11 +112,12 @@ import { ModalStackService } from './modal-stack.service';
     }
 
     :host-context(.dark) {
-      --bg-surface: #0f0f1a;
-      --bg-input: #0f172a;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
+      --color-primary: var(--dark-accent, #7474e6);
+      --bg-surface: var(--dark-surface, #242424);
+      --bg-input: var(--dark-surface-raised, #3c3c3c);
+      --text-main: var(--dark-text-primary, #c9c9c9);
+      --text-muted: var(--dark-text-secondary, #a6a6a6);
+      --border-color: var(--dark-border, #363636);
     }
 
     .lote-detail-modal-overlay {
@@ -321,6 +322,14 @@ import { ModalStackService } from './modal-stack.service';
 
     .btn-secondary:hover {
       background-color: #cbd5e1;
+    }
+
+    :host-context(.dark) .lote-detail-modal-overlay {
+      background-color: rgba(0, 0, 0, 0.68);
+    }
+
+    :host-context(.dark) .btn-secondary:hover {
+      background-color: #484848;
     }
   `]
 })

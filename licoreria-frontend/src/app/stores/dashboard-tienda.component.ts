@@ -150,7 +150,7 @@ export class DashboardTiendaComponent implements OnInit {
     const color = this.store?.color || '#667eea';
     const hex = color.replace('#', '');
     if (hex.length !== 6) {
-      return { background: 'linear-gradient(120deg, #f8fafc 0%, #e0e7ff 100%)' };
+      return { '--store-theme-background': 'linear-gradient(120deg, #f8fafc 0%, #e0e7ff 100%)' };
     }
     const red = parseInt(hex.substring(0, 2), 16);
     const green = parseInt(hex.substring(2, 4), 16);
@@ -158,7 +158,7 @@ export class DashboardTiendaComponent implements OnInit {
     const soften = (value: number) => Math.round(value + (255 - value) * 0.86);
     const lightColor = `rgb(${soften(red)}, ${soften(green)}, ${soften(blue)})`;
     return {
-      background: `linear-gradient(120deg, #ffffff 0%, ${lightColor} 100%)`
+      '--store-theme-background': `linear-gradient(120deg, #ffffff 0%, ${lightColor} 100%)`
     };
   }
 

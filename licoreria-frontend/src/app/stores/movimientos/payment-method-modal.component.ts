@@ -101,12 +101,26 @@ import { PaymentMethodConfigService, PaymentMethodConfig } from '../../settings/
     }
 
     :host-context(.dark) {
-      --bg-body: #0f0f1a;
-      --bg-surface: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --color-primary: var(--dark-accent);
+      --bg-body: var(--dark-background);
+      --bg-surface: var(--dark-surface);
+      --text-main: var(--dark-text-primary);
+      --text-muted: var(--dark-text-secondary);
+      --border-color: var(--dark-border);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    :host-context(.dark) .modal-content,
+    :host-context(.dark) .image-modal-content {
+      background-color: var(--bg-surface);
+    }
+
+    :host-context(.dark) .payment-btn {
+      background-color: var(--dark-surface-raised);
+    }
+
+    :host-context(.dark) .btn-cancel {
+      background-color: var(--dark-background);
     }
 
     .modal-overlay {
@@ -472,6 +486,7 @@ import { PaymentMethodConfigService, PaymentMethodConfig } from '../../settings/
 export class PaymentMethodModalComponent implements OnInit {
   @Input() storeId: number | null = null;
   @Output() paymentMethodConfigSelected = new EventEmitter<PaymentMethodConfig>();
+  @Output() paymentMethodsLoaded = new EventEmitter<PaymentMethodConfig[]>();
   @Output() closed = new EventEmitter<void>();
 
   isOpen = false;
@@ -507,6 +522,7 @@ export class PaymentMethodModalComponent implements OnInit {
           this.paymentMethods = methods;
           this.loading = false;
           this.error = null;
+          this.paymentMethodsLoaded.emit(methods);
           this.cdr.markForCheck();
         });
       },

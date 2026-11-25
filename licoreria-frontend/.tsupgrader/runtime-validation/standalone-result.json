@@ -1,0 +1,103 @@
+{
+  "planHash": "c6be3a659f88153741dfec9fef0450d3bbb21308d146c6427be1a91de51a6fd3",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-25T20:33:30.5645875Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E licoreria-frontend@0.0.0 build\n\u003E ng build\n\n\u276F Building...\n\u2714 Building...\nInitial chunk files | Names         | Raw size | Estimated transfer size\nmain-S7GL2IVB.js    | main          |  1.67 MB |               291.49 kB\nstyles-T5IHEHLD.css | styles        | 77.07 kB |                11.91 kB\n\n                    | Initial total |  1.74 MB |               303.40 kB\n\nApplication bundle generation complete. [9.413 seconds] - 2026-11-25T20:33:25.694Z\n\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1mbundle initial exceeded maximum budget. Budget 1.00 MB was not met by 742.36 kB with a total of 1.74 MB.\u001B[0m\n\n\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1msrc/app/stores/inventario/inventario.css exceeded maximum budget. Budget 45.00 kB was not met by 1.25 kB with a total of 46.25 kB.\u001B[0m\n\n\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1msrc/app/home/dashboard-info/dashboard-info.component.css exceeded maximum budget. Budget 45.00 kB was not met by 12.77 kB with a total of 57.77 kB.\u001B[0m\n\n\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1msrc/app/stores/movimientos/movimientos.css exceeded maximum budget. Budget 45.00 kB was not met by 40.17 kB with a total of 85.17 kB.\u001B[0m\n\n\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1mModule \u0027@stomp/stompjs\u0027 used by \u0027src/app/services/payment-notifications-socket.service.ts\u0027 is not ESM\u001B[0m\n\n  CommonJS or AMD dependencies can cause optimization bailouts.\n  For more information see: \u001B[4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies\u001B[0m\n\n\nOutput location: /home/eriki/Proyectos/Proyecto-inventario/licoreria-frontend/dist/licoreria-frontend\n\n",
+        "durationMs": 10009
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "\n\u003E licoreria-frontend@0.0.0 test\n\u003E ng test --watch=false\n\n\u276F Building...\n\u2714 Building...\nApplication bundle generation failed. [4.309 seconds] - 2026-11-25T20:33:30.486Z\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2305: Module \u0027\u0022./inventario\u0022\u0027 has no exported member \u0027Inventario\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:3:9:\n\u001B[37m      3 \u2502 import { \u001B[32mInventario\u001B[37m } from \u0027./inventario\u0027;\n        \u2575          \u001B[32m~~~~~~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2503: Cannot find namespace \u0027jasmine\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:9:20:\n\u001B[37m      9 \u2502   let lotesService: \u001B[32mjasmine\u001B[37m.SpyObj\u003CLotesService\u003E;\n        \u2575                     \u001B[32m~~~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2304: Cannot find name \u0027jasmine\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:61:28:\n\u001B[37m      61 \u2502     const lotesServiceSpy = \u001B[32mjasmine\u001B[37m.createSpyObj(\u0027LotesService\u0027, [\n         \u2575                             \u001B[32m~~~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2503: Cannot find namespace \u0027jasmine\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:79:51:\n\u001B[37m      79 \u2502 ...ce = TestBed.inject(LotesService) as \u001B[32mjasmine\u001B[37m.SpyObj\u003CLotesService\u003E;\n         \u2575                                         \u001B[32m~~~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS7006: Parameter \u0027a\u0027 implicitly has an \u0027any\u0027 type.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:220:25:\n\u001B[37m      220 \u2502       expect(alerts.some(\u001B[32ma\u001B[37m =\u003E a.id === 101)).toBe(true);\n          \u2575                          \u001B[32m^\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS7006: Parameter \u0027a\u0027 implicitly has an \u0027any\u0027 type.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:230:25:\n\u001B[37m      230 \u2502       expect(alerts.some(\u001B[32ma\u001B[37m =\u003E a.id === 103)).toBe(false);\n          \u2575                          \u001B[32m^\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS7006: Parameter \u0027a\u0027 implicitly has an \u0027any\u0027 type.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:240:25:\n\u001B[37m      240 \u2502       expect(alerts.some(\u001B[32ma\u001B[37m =\u003E a.id === 101)).toBe(true);\n          \u2575                          \u001B[32m^\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2304: Cannot find name \u0027jasmine\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:248:62:\n\u001B[37m      248 \u2502 ...selectedProductForDescription).toEqual(\u001B[32mjasmine\u001B[37m.objectContaining({\n          \u2575                                           \u001B[32m~~~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2304: Cannot find name \u0027jasmine\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:270:62:\n\u001B[37m      270 \u2502 ...selectedProductForDescription).toEqual(\u001B[32mjasmine\u001B[37m.objectContaining({\n          \u2575                                           \u001B[32m~~~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2304: Cannot find name \u0027spyOn\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:381:6:\n\u001B[37m      381 \u2502       \u001B[32mspyOn\u001B[37m(component, \u0027updateFilteredProductsWithActiveLotes\u0027);\n          \u2575       \u001B[32m~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS2304: Cannot find name \u0027spyOn\u0027.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:382:6:\n\u001B[37m      382 \u2502       \u001B[32mspyOn\u001B[37m(component, \u0027closeLotesModal\u0027);\n          \u2575       \u001B[32m~~~~~\u001B[0m\n\n\n\u001B[31m\u2718 \u001B[41;31m[\u001B[41;97mERROR\u001B[41;31m]\u001B[0m \u001B[1mTS7006: Parameter \u0027p\u0027 implicitly has an \u0027any\u0027 type.\u001B[0m \u001B[1m\u001B[35m[plugin angular-compiler]\u001B[0m\n\n    src/app/stores/inventario/inventario.spec.ts:416:45:\n\u001B[37m      416 \u2502 ...ect(component.filteredProducts.some(\u001B[32mp\u001B[37m =\u003E p.id === 2)).toBe(true);\n       \n\u2026[truncated]",
+        "durationMs": 4798,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "home-route-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022es\u0022\u003E\n\u003Chead\u003E\n  \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n  \u003Cmeta charset=\u0022utf-8\u0022\u003E\n  \u003Ctitle\u003EInventory Software\u003C/title\u003E\n  \u003Cbase href=\u0022/\u0022\u003E\n  \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\n  \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022favicon.svg\u0022\u003E\n  \u003Clink rel=\u0022alternate icon\u0022 type=\u0022image/x-icon\u0022 href=\u0022favicon.ico\u0022\u003E\n  \u003Clink href=\u0022https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css\u0022 rel=\u0022stylesheet\u0022\u003E\n  \u003Clink rel=\u0022stylesheet\u0022 href=\u0022https://cdn.jsdelivr.net/npm/ngx-toastr@17.0.0/toastr.css\u0022\u003E\n\u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003C/head\u003E\n\u003Cbody style=\u0022margin: 0; padding: 0; overflow-x: hidden;\u0022\u003E\n  \u003Capp-root\u003E\u003C/app-root\u003E\n\u003Cscript src=\u0022main.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003C/body\u003E\n\u003C/html\u003E\n",
+        "durationMs": 11
+      }
+    ],
+    "executions": [
+      {
+        "source": "frontend-builds",
+        "resolvedExecutable": "/home/eriki/.nvm/versions/node/v22.22.2/bin/npm",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "/home/eriki/Proyectos/Proyecto-inventario/licoreria-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/home/eriki/.nvm/versions/node/v22.22.2/bin/npm",
+        "args": [
+          "test",
+          "--",
+          "--watch=false"
+        ],
+        "cwd": "/home/eriki/Proyectos/Proyecto-inventario/licoreria-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      },
+      {
+        "source": "home-route-responds",
+        "resolvedExecutable": "/home/eriki/.nvm/versions/node/v22.22.2/bin/npm",
+        "args": [
+          "start",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4200"
+        ],
+        "cwd": "/home/eriki/Proyectos/Proyecto-inventario/licoreria-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      }
+    ]
+  }
+}

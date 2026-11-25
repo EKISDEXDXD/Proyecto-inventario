@@ -93,13 +93,10 @@ export class InventarioComponent implements OnInit, AfterViewInit {
   // Edit Product Modal properties
   showEditProductModal = false;
   isEditingProduct = false;
-  canEditProduct = false;
   editProductError: string = '';
   editProductForm = {
     name: '',
-    description: '',
-    cost: 0,
-    price: 0
+    description: ''
   };
 
   // Product Image properties
@@ -866,7 +863,6 @@ export class InventarioComponent implements OnInit, AfterViewInit {
       this.descriptionModalZIndex = this.modalStackService.bringToFront();
       this.refreshDescriptionModalDisplayState();
       this.loadProductImage(productToOpen.id);
-      this.verifyCanEditProduct(productToOpen.id);
     } catch (error) {
       console.error('Error en openDescriptionModal:', error);
     }
@@ -898,15 +894,10 @@ export class InventarioComponent implements OnInit, AfterViewInit {
   openEditProductModal() {
     if (!this.selectedProductForDescription) return;
 
-    // Verificar si el producto puede editarse
-    this.verifyCanEditProduct(this.selectedProductForDescription.id);
-    
     // Preparar el formulario de edición
     this.editProductForm = {
       name: this.selectedProductForDescription.name,
-      description: this.selectedProductForDescription.description,
-      cost: this.selectedProductForDescription.cost,
-      price: this.selectedProductForDescription.price
+      description: this.selectedProductForDescription.description
     };
     
     this.editProductError = '';
@@ -917,39 +908,11 @@ export class InventarioComponent implements OnInit, AfterViewInit {
   closeEditProductModal() {
     this.showEditProductModal = false;
     this.isEditingProduct = false;
-    this.canEditProduct = false;
     this.editProductError = '';
     this.editProductForm = {
       name: '',
-      description: '',
-      cost: 0,
-      price: 0
+      description: ''
     };
-  }
-
-  verifyCanEditProduct(productId: number) {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-
-    this.http.get<any>(`${this.apiProductsUrl}/${productId}/can-edit`, { headers })
-      .subscribe({
-        next: (response) => {
-          this.canEditProduct = response.canEdit;
-          if (!this.canEditProduct) {
-            this.editProductError = response.message;
-          }
-          this.cdr.markForCheck();
-        },
-        error: (error) => {
-          this.canEditProduct = false;
-          this.editProductError = error.error?.message || 'No se puede editar este producto';
-          this.cdr.markForCheck();
-        }
-      });
   }
 
   validateEditProductForm(): boolean {
@@ -960,21 +923,6 @@ export class InventarioComponent implements OnInit, AfterViewInit {
 
     if (!this.editProductForm.description || this.editProductForm.description.trim() === '') {
       this.editProductError = 'La descripción del producto es requerida';
-      return false;
-    }
-
-    if (this.editProductForm.cost <= 0) {
-      this.editProductError = 'El costo debe ser mayor a 0';
-      return false;
-    }
-
-    if (this.editProductForm.price <= 0) {
-      this.editProductError = 'El precio debe ser mayor a 0';
-      return false;
-    }
-
-    if (this.editProductForm.price <= this.editProductForm.cost) {
-      this.editProductError = 'El precio debe ser mayor al costo para obtener ganancia';
       return false;
     }
 
@@ -1001,28 +949,31 @@ export class InventarioComponent implements OnInit, AfterViewInit {
 
     const productData = {
       name: this.editProductForm.name.trim(),
-      description: this.editProductForm.description.trim(),
-      cost: this.editProductForm.cost,
-      price: this.editProductForm.price,
-      stock: this.selectedProductForDescription.stock,
-      storeId: this.storeId
+      description: this.editProductForm.description.trim()
     };
 
     this.isEditingProduct = true;
     this.cdr.markForCheck();
 
-    this.http.put(`${this.apiProductsUrl}/${this.selectedProductForDescription.id}`, productData, { headers })
+    this.http.patch(`${this.apiProductsUrl}/${this.selectedProductForDescription.id}/details`, productData, { headers })
       .subscribe({
         next: (updatedProduct: any) => {
-          // Actualizar el producto en la lista
-          const index = this.products.findIndex(p => p.id === updatedProduct.id);
-          if (index !== -1) {
-            this.products[index] = updatedProduct;
-            this.filteredProducts = [...this.products];
-          }
+          const productId = updatedProduct.id;
+          this.products = this.products.map(product =>
+            product.id === productId ? { ...product, ...updatedProduct } : product
+          );
+          this.filteredProducts = this.filteredProducts.map(product =>
+            product.id === productId ? { ...product, ...updatedProduct } : product
+          );
+          this.displayProducts = this.displayProducts.map(product =>
+            product.id === productId ? { ...product, ...updatedProduct } : product
+          );
 
           // Actualizar la selección actual
-          this.selectedProductForDescription = updatedProduct;
+          this.selectedProductForDescription = {
+            ...this.selectedProductForDescription,
+            ...updatedProduct
+          };
 
           this.isEditingProduct = false;
           this.closeEditProductModal();
@@ -1049,7 +1000,6 @@ export class InventarioComponent implements OnInit, AfterViewInit {
     this.descriptionModalZIndex = this.modalStackService.bringToFront();
     this.refreshDescriptionModalDisplayState();
     this.loadProductImage(productToOpen.id);
-    this.verifyCanEditProduct(productToOpen.id);
   }
 
   // Métodos para manejo de imágenes

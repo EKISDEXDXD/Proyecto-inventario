@@ -48,6 +48,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
   todayTransactions: any[] = [];
   todayEntradas: any[] = [];
   todaySalidas: any[] = [];
+  private todayStatsTransactions: any[] | null = null;
   todayCount = 0;
   entradasCount = 0;
   salidasCount = 0;
@@ -146,6 +147,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
   // Shopping Cart State
   showCart: boolean = false;
   cartItems: any[] = [];
+  editingCartItemIndex: number | null = null;
   isRegisteringAllMovements: boolean = false;
   isRegisteringQuickPurchase: boolean = false;
   selectedPaymentMethod: PaymentMethodConfig | null = null;
@@ -214,6 +216,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
   paymentSwipeAnimation: 'next' | 'previous' | '' = '';
   private productSearchSubject = new Subject<string>();
   private readonly RECENT_PRODUCTS_KEY = 'recent_products_movement';
+  private readonly LAST_USED_PAYMENT_METHOD_KEY = 'last_used_payment_method';
   private readonly MAX_RECENT_PRODUCTS = 5;
   // Índice de búsqueda difusa (tolerante a errores de tipeo) sobre los productos del inventario
   private productSearchIndex: Fuse<any> | null = null;
@@ -810,6 +813,8 @@ export class MovimientosComponent implements OnInit, OnDestroy {
     if (initialStoreId > 0) {
       console.log('Cargando datos para storeId:', initialStoreId);
       this.storeId = initialStoreId;
+      this.todayStatsTransactions = null;
+      this.loadTodayTransactions();
       this.restoreHistoryState();
       this.loadStoreData();
       this.loadStoreProducts();
@@ -828,6 +833,10 @@ export class MovimientosComponent implements OnInit, OnDestroy {
         if (nextStoreId && nextStoreId !== this.storeId) {
           console.log('Cambio de tienda detectado, nuevo storeId:', nextStoreId);
           this.storeId = nextStoreId;
+          this.clearPaymentMethodSelection();
+          this.restoreLastUsedPaymentMethod(this.paymentMethodModal?.paymentMethods ?? []);
+          this.todayStatsTransactions = null;
+          this.loadTodayTransactions();
           this.restoreHistoryState();
           this.loadStoreData();
           this.loadStoreProducts();
@@ -1003,6 +1012,34 @@ export class MovimientosComponent implements OnInit, OnDestroy {
     });
   }
 
+  private loadTodayTransactions(): void {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    const today = this.getLocalDateKey(new Date());
+    const storeId = this.storeId;
+    const endpoint = `${this.apiTransactionsUrl}/store/${storeId}?desde=${today}`;
+
+    this.http.get<unknown>(endpoint, { headers }).subscribe({
+      next: (data) => {
+        if (storeId !== this.storeId) return;
+        if (!Array.isArray(data)) {
+          console.error('Respuesta inválida al cargar transacciones de hoy:', data);
+          return;
+        }
+        this.todayStatsTransactions = data;
+        this.recomputeTodayStats();
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error(`Error cargando transacciones de hoy para la tienda ${storeId}:`, err);
+      }
+    });
+  }
+
   private sortTransactions() {
     this.transactions.sort((a, b) => new Date(b.dateTime).getTime() - new Date(a.dateTime).getTime());
     this.applyTransactionFilters();
@@ -1084,7 +1121,8 @@ export class MovimientosComponent implements OnInit, OnDestroy {
   // de detección de cambios. Ahora se calcula una sola vez aquí, cada vez que cambian las transacciones.
   private recomputeTodayStats(): void {
     const todayKey = this.getLocalDateKey(new Date());
-    this.todayTransactions = this.transactions.filter(t => {
+    const sourceTransactions = this.todayStatsTransactions ?? this.transactions;
+    this.todayTransactions = sourceTransactions.filter(t => {
       const dateKey = this.getLocalDateKey(t?.dateTime ?? t?.date ?? null);
       return dateKey === todayKey;
     });
@@ -1140,9 +1178,12 @@ export class MovimientosComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Crear item del carrito
+    const editingIndex = this.editingCartItemIndex;
+    const existingCartItem = editingIndex === null ? null : this.cartItems[editingIndex];
+
+    // Crear o actualizar el item del carrito
     const cartItem = {
-      tempId: Date.now() + Math.random(), // ID temporal único para el carrito
+      tempId: existingCartItem?.tempId ?? Date.now() + Math.random(),
       productId: this.movement.productId,
       productName: product.name,
       type: this.movement.type,
@@ -1152,11 +1193,16 @@ export class MovimientosComponent implements OnInit, OnDestroy {
       productImage: this.selectedProductForImage,
       paymentMethodConfigId: this.selectedPaymentMethod?.id || null,
       paymentMethodName: this.selectedPaymentMethod?.name || null,
-      paymentMethodType: this.selectedPaymentMethod?.type || null
+      paymentMethodType: this.selectedPaymentMethod?.type || null,
+      paymentMethod: this.selectedPaymentMethod ? { ...this.selectedPaymentMethod } : null
     };
 
-    // Agregar al carrito
-    this.cartItems.push(cartItem);
+    if (editingIndex === null) {
+      this.cartItems.push(cartItem);
+    } else {
+      this.cartItems[editingIndex] = cartItem;
+      this.editingCartItemIndex = null;
+    }
     
     // Abrir carrito automáticamente
     this.showCart = true;
@@ -1173,7 +1219,71 @@ export class MovimientosComponent implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
+  editCartItem(index: number) {
+    const cartItem = this.cartItems[index];
+    if (!cartItem) {
+      return;
+    }
+
+    if (this.editingCartItemIndex === index) {
+      return;
+    }
+
+    if (this.editingCartItemIndex !== null && !confirm('¿Descartar los cambios no guardados de la edición actual?')) {
+      return;
+    }
+
+    const product = this.products.find(item => item.id === cartItem.productId);
+    if (!product) {
+      alert('No se puede editar el producto porque ya no está disponible en el inventario.');
+      return;
+    }
+
+    this.selectProductFromAutocomplete(product);
+    this.movement.type = cartItem.type;
+    this.updateAvailableReasons();
+    this.movement.reason = cartItem.reason;
+    this.movement.quantity = cartItem.quantity;
+    this.movement.productId = cartItem.productId;
+
+    if (this.availableLotes.some(lote => lote.id === cartItem.productId)) {
+      this.selectedLoteId = cartItem.productId;
+    }
+
+    this.selectedPaymentMethod = cartItem.paymentMethod ? { ...cartItem.paymentMethod } : null;
+    this.selectedPaymentMethodConfigId = this.selectedPaymentMethod?.id ?? null;
+    this.editingCartItemIndex = index;
+    this.showCart = true;
+    this.cdr.detectChanges();
+
+    if (window.innerWidth <= 768) {
+      document.querySelector('.movement-form-card')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  cancelCartItemEdit() {
+    if (this.editingCartItemIndex === null) {
+      return;
+    }
+
+    this.editingCartItemIndex = null;
+    this.clearMovementProductSelection(this.selectedProductForImage);
+    this.movement = {
+      type: this.movement.type,
+      productId: 0,
+      quantity: 1,
+      reason: this.movement.reason
+    };
+    this.cdr.detectChanges();
+  }
+
   removeFromCart(index: number) {
+    if (this.editingCartItemIndex === index) {
+      this.cancelCartItemEdit();
+    } else if (this.editingCartItemIndex !== null && index < this.editingCartItemIndex) {
+      this.editingCartItemIndex--;
+    }
+
     this.cartItems.splice(index, 1);
     this.cdr.detectChanges();
   }
@@ -1181,6 +1291,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
   clearCart() {
     if (confirm('¿Estás seguro de que deseas limpiar el carrito?')) {
       this.cartItems = [];
+      this.cancelCartItemEdit();
       this.cdr.detectChanges();
     }
   }
@@ -1191,6 +1302,11 @@ export class MovimientosComponent implements OnInit, OnDestroy {
   }
 
   registerAllMovements() {
+    if (this.editingCartItemIndex !== null) {
+      alert('Guarda o cancela la edición antes de registrar el carrito.');
+      return;
+    }
+
     if (this.cartItems.length === 0) {
       alert('El carrito está vacío. Agrega productos primero.');
       return;
@@ -1214,6 +1330,11 @@ export class MovimientosComponent implements OnInit, OnDestroy {
   }
 
   quickPurchase() {
+    if (this.editingCartItemIndex !== null) {
+      alert('Guarda o cancela la edición antes de realizar una compra rápida.');
+      return;
+    }
+
     if (this.movement.productId === 0 || this.movement.quantity <= 0) {
       alert('Por favor selecciona un producto y cantidad válida');
       return;
@@ -1265,6 +1386,44 @@ export class MovimientosComponent implements OnInit, OnDestroy {
     if (this.pendingCartRegistration || this.pendingQuickPurchase) {
       this.proceedWithRegistration();
     }
+  }
+
+  restoreLastUsedPaymentMethod(methods: PaymentMethodConfig[]) {
+    if (this.selectedPaymentMethod || !this.userId || !this.storeId) {
+      return;
+    }
+
+    const storageKey = this.getLastUsedPaymentMethodStorageKey();
+    const storedId = localStorage.getItem(storageKey);
+    if (!storedId) {
+      return;
+    }
+
+    const methodId = Number(storedId);
+    const method = Number.isInteger(methodId) && methodId > 0
+      ? methods.find(candidate => candidate.id === methodId)
+      : undefined;
+
+    if (!method) {
+      localStorage.removeItem(storageKey);
+      return;
+    }
+
+    this.selectedPaymentMethod = method;
+    this.selectedPaymentMethodConfigId = method.id;
+    this.cdr.markForCheck();
+  }
+
+  private rememberLastUsedPaymentMethod(paymentMethodConfigId: number | null | undefined) {
+    if (!this.userId || !this.storeId || !paymentMethodConfigId || paymentMethodConfigId <= 0 || !Number.isInteger(paymentMethodConfigId)) {
+      return;
+    }
+
+    localStorage.setItem(this.getLastUsedPaymentMethodStorageKey(), String(paymentMethodConfigId));
+  }
+
+  private getLastUsedPaymentMethodStorageKey(): string {
+    return `${this.LAST_USED_PAYMENT_METHOD_KEY}_${this.userId}_${this.storeId}`;
   }
 
   clearPaymentMethodSelection() {
@@ -1374,6 +1533,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
           const registeredMovements = this.cartItems.length;
           const lastCartItem = this.cartItems[this.cartItems.length - 1];
           const lastProduct = lastCartItem?.productImage || this.products.find(product => product.id === lastCartItem?.productId) || null;
+          this.rememberLastUsedPaymentMethod(transactionsToRegister[transactionsToRegister.length - 1]?.paymentMethodConfigId);
           const successMessage = registeredMovements === 1
             ? `${this.cartItems[0].type === 'ENTRADA' ? 'Entrada' : 'Salida'} registrada: ${this.cartItems[0].quantity} ${this.cartItems[0].productName}`
             : `${registeredMovements} movimientos registrados`;
@@ -1394,6 +1554,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
 
           // Resincroniza con el servidor (stock autoritativo por lotes + historial ordenado/paginado)
           this.loadStoreProducts();
+          this.loadTodayTransactions();
           if (this.historyLoaded) {
             this.loadTransactions(0);
           }
@@ -1455,6 +1616,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
 
       this.http.post(`${this.apiTransactionsUrl}`, transactionToRegister, { headers }).subscribe({
         next: (createdTransaction: any) => {
+          this.rememberLastUsedPaymentMethod(transactionToRegister.paymentMethodConfigId);
           const optIndex = this.transactions.findIndex(t => t.id === optimisticTransaction.id);
           if (optIndex !== -1) {
             this.transactions[optIndex] = createdTransaction;
@@ -1470,6 +1632,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
 
           // Resincroniza con el servidor (stock autoritativo por lotes + historial ordenado/paginado)
           this.loadStoreProducts();
+          this.loadTodayTransactions();
           if (this.historyLoaded) {
             this.loadTransactions(0);
           }
@@ -1535,6 +1698,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
     this.http.delete(`${this.apiTransactionsUrl}/${transactionId}`, { headers }).subscribe({
       next: () => {
         console.log('Transacción eliminada:', transactionId);
+        this.loadTodayTransactions();
         // Recargar productos para actualizar stock después de eliminar
         this.loadStoreProducts();
         this.closeTransactionDetail();

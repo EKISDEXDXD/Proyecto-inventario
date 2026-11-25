@@ -375,12 +375,19 @@ interface ExportHistory {
 
     /* Dark Mode Support */
     .export-modal-overlay.dark {
-      background: transparent;
+      background: rgba(0, 0, 0, 0.68);
     }
 
     .export-modal.dark {
-      background: #1a1a2e;
-      color: #ffffff;
+      --export-background: var(--dark-background, #181818);
+      --export-surface: var(--dark-surface, #242424);
+      --export-surface-raised: var(--dark-surface-raised, #3c3c3c);
+      --export-border: var(--dark-border, #363636);
+      --export-text: var(--dark-text-primary, #c9c9c9);
+      --export-muted: var(--dark-text-secondary, #a6a6a6);
+      --export-accent: var(--dark-accent, #7474e6);
+      background: var(--export-surface);
+      color: var(--export-text);
     }
 
     /* Header */
@@ -458,8 +465,8 @@ interface ExportHistory {
     }
 
     .export-modal.dark .info-section {
-      background: #0f0f1a;
-      border-bottom-color: #2a2a3e;
+      background: var(--export-background);
+      border-bottom-color: var(--export-border);
     }
 
     .info-card {
@@ -489,7 +496,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .info-content h4 {
-      color: #ffffff;
+      color: var(--export-text);
     }
 
     .info-items {
@@ -517,7 +524,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .info-text {
-      color: #cccccc;
+      color: var(--export-muted);
     }
 
     /* Export Section */
@@ -536,12 +543,17 @@ interface ExportHistory {
     }
 
     .export-modal.dark .section-title {
-      color: #ffffff;
+      color: var(--export-text);
     }
 
     .section-title i {
       color: #6366f1;
       font-size: 20px;
+    }
+
+    .export-modal.dark .section-title i,
+    .export-modal.dark .info-label {
+      color: var(--export-accent);
     }
 
     /* Export Cards */
@@ -561,8 +573,8 @@ interface ExportHistory {
     }
 
     .export-modal.dark .export-card {
-      background: #1e1e2e;
-      border-color: #2a2a3e;
+      background: var(--export-surface);
+      border-color: var(--export-border);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
@@ -572,6 +584,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .export-card:hover {
+      border-color: var(--export-accent);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
     }
 
@@ -626,7 +639,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .card-info h4 {
-      color: #ffffff;
+      color: var(--export-text);
     }
 
     .card-info p {
@@ -636,7 +649,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .card-info p {
-      color: #cccccc;
+      color: var(--export-muted);
     }
 
     .card-content {
@@ -666,12 +679,16 @@ interface ExportHistory {
     }
 
     .export-modal.dark .radio-option:hover {
-      background: #2a2a3e;
+      background: var(--export-surface-raised);
     }
 
     .radio-option input[type="radio"] {
       cursor: pointer;
       accent-color: #6366f1;
+    }
+
+    .export-modal.dark .radio-option input[type="radio"] {
+      accent-color: var(--export-accent);
     }
 
     .radio-label {
@@ -681,7 +698,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .radio-label {
-      color: #cccccc;
+      color: var(--export-text);
     }
 
     /* Date Picker */
@@ -701,7 +718,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .daily-info {
-      background: #4a3a1a;
+      background: rgba(245, 158, 11, 0.12);
       border-left-color: #f59e0b;
       color: #fcd34d;
     }
@@ -725,7 +742,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .date-input label {
-      color: #cccccc;
+      color: var(--export-muted);
     }
 
     .date-input input {
@@ -737,15 +754,21 @@ interface ExportHistory {
     }
 
     .export-modal.dark .date-input input {
-      background: #2a2a3e;
-      border-color: #3a3a4e;
-      color: #ffffff;
+      background: var(--export-surface-raised);
+      border-color: var(--export-border);
+      color: var(--export-text);
+      color-scheme: dark;
     }
 
     .date-input input:focus {
       outline: none;
       border-color: #6366f1;
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .export-modal.dark .date-input input:focus {
+      border-color: var(--export-accent);
+      box-shadow: 0 0 0 3px rgba(116, 116, 230, 0.18);
     }
 
     /* Export Button */
@@ -794,7 +817,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .empty-state {
-      color: #666;
+      color: var(--export-muted);
     }
 
     .empty-state i {
@@ -819,7 +842,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .history-item {
-      background: #2a2a3e;
+      background: var(--export-surface-raised);
     }
 
     .history-info {
@@ -833,7 +856,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .history-period {
-      color: #ffffff;
+      color: var(--export-text);
     }
 
     .history-date {
@@ -842,7 +865,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .history-date {
-      color: #cccccc;
+      color: var(--export-muted);
     }
 
     .history-type {
@@ -872,6 +895,21 @@ interface ExportHistory {
       color: #92400e;
     }
 
+    .export-modal.dark .type-badge.complete {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+    }
+
+    .export-modal.dark .type-badge.simple {
+      background: rgba(16, 185, 129, 0.14);
+      color: #86efac;
+    }
+
+    .export-modal.dark .type-badge.daily {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+    }
+
     .history-actions {
       display: flex;
       gap: 0.5rem;
@@ -893,9 +931,9 @@ interface ExportHistory {
     }
 
     .export-modal.dark .action-btn {
-      background: #3a3a4e;
-      border-color: #4a4a5e;
-      color: #cccccc;
+      background: var(--export-surface-raised);
+      border-color: var(--export-border);
+      color: var(--export-muted);
     }
 
     .action-btn.download:hover {
@@ -933,8 +971,8 @@ interface ExportHistory {
     }
 
     .export-modal.dark .modal-footer {
-      background: #0f0f1a;
-      border-top-color: #2a2a3e;
+      background: var(--export-background);
+      border-top-color: var(--export-border);
     }
 
     .btn-secondary {
@@ -949,9 +987,9 @@ interface ExportHistory {
     }
 
     .export-modal.dark .btn-secondary {
-      background: #2a2a3e;
-      border-color: #3a3a4e;
-      color: #ffffff;
+      background: var(--export-surface-raised);
+      border-color: var(--export-border);
+      color: var(--export-text);
     }
 
     .btn-secondary:hover {
@@ -960,7 +998,7 @@ interface ExportHistory {
     }
 
     .export-modal.dark .btn-secondary:hover {
-      background: #3a3a4e;
+      background: #484848;
     }
 
     /* Messages */
@@ -984,6 +1022,16 @@ interface ExportHistory {
       background: #dcfce7;
       border-left: 4px solid #16a34a;
       color: #15803d;
+    }
+
+    .export-modal.dark .message.error {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+    }
+
+    .export-modal.dark .message.success {
+      background: rgba(16, 185, 129, 0.12);
+      color: #a7f3d0;
     }
 
     .message i {

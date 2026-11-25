@@ -8,6 +8,7 @@
   <app-payment-method-modal
     [storeId]="storeId"
     (paymentMethodConfigSelected)="onPaymentMethodSelected($event)"
+    (paymentMethodsLoaded)="restoreLastUsedPaymentMethod($event)"
     (closed)="pendingCartRegistration = false">
   </app-payment-method-modal>
 
@@ -117,8 +118,8 @@
   <div class="card movement-card movement-form-card" [class.image-picker-open]="showRecentImageProducts">
     <div class="movement-card-header">
       <div>
-        <h2 class="movement-title">Registrar movimiento rápido</h2>
-        <p class="movement-subtitle">Registra entradas y salidas en segundos desde un solo panel.</p>
+        <h2 class="movement-title">{{ editingCartItemIndex !== null ? 'Editar producto del carrito' : 'Registrar movimiento rápido' }}</h2>
+        <p class="movement-subtitle">{{ editingCartItemIndex !== null ? 'Actualiza los datos del movimiento y guarda los cambios en el carrito.' : 'Registra entradas y salidas en segundos desde un solo panel.' }}</p>
       </div>
     </div>
 
@@ -287,8 +288,9 @@
           </select>
         </div>
         <div class="form-group action-block">
-          <button type="button" class="submit-btn quick-purchase-btn" (click)="quickPurchase()">Compra rápida</button>
-          <button type="submit" class="submit-btn">Agregar al carrito</button>
+          <button *ngIf="editingCartItemIndex === null" type="button" class="submit-btn quick-purchase-btn" (click)="quickPurchase()">Compra rápida</button>
+          <button type="submit" class="submit-btn">{{ editingCartItemIndex !== null ? 'Actualizar en carrito' : 'Agregar al carrito' }}</button>
+          <button *ngIf="editingCartItemIndex !== null" type="button" class="submit-btn cancel-cart-edit-btn" (click)="cancelCartItemEdit()">Cancelar edición</button>
         </div>
       </div>
       <div class="selected-payment-method-panel" *ngIf="selectedPaymentMethod">
@@ -350,7 +352,11 @@
           </thead>
           <tbody>
             <tr *ngFor="let item of cartItems; let i = index" class="cart-item-row">
-              <td><strong>{{ item.productName }}</strong></td>
+              <td>
+                <button type="button" class="cart-product-edit" (click)="editCartItem(i)" [attr.aria-label]="'Editar ' + item.productName">
+                  <strong>{{ item.productName }}</strong>
+                </button>
+              </td>
               <td>
                 <span class="badge" [ngClass]="item.type === 'ENTRADA' ? 'badge-danger' : 'badge-success'">
                   {{ item.type }}
@@ -373,7 +379,7 @@
           <button type="button" class="btn-clear" (click)="clearCart()" [disabled]="isRegisteringAllMovements">
             <i class="bx bx-refresh"></i> Limpiar carrito
           </button>
-          <button type="button" class="btn-register-all" (click)="registerAllMovements()" [disabled]="isRegisteringAllMovements">
+          <button type="button" class="btn-register-all" (click)="registerAllMovements()" [disabled]="isRegisteringAllMovements || editingCartItemIndex !== null">
             <span *ngIf="!isRegisteringAllMovements">
               <i class="bx bx-check"></i> Registrar ({{ cartItems.length }})
             </span>

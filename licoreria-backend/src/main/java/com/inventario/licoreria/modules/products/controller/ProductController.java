@@ -27,6 +27,7 @@ import com.inventario.licoreria.modules.inventory.dto.TransactionDTO;
 import com.inventario.licoreria.modules.inventory.service.TransactionService;
 import com.inventario.licoreria.modules.products.dto.AdjustStockDTO;
 import com.inventario.licoreria.modules.products.dto.ProductAlertDTO;
+import com.inventario.licoreria.modules.products.dto.ProductDetailsUpdateDTO;
 import com.inventario.licoreria.modules.products.dto.ProductDTO;
 import com.inventario.licoreria.modules.products.dto.StockTransformationRequestDTO;
 import com.inventario.licoreria.modules.products.model.Product;
@@ -119,6 +120,14 @@ public class ProductController {
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
         validateNotExternal(authHeader);
         return productService.update(id, dto, getUsername(authentication));
+    }
+
+    @PatchMapping("/{id}/details")
+    public Product updateDetails(@PathVariable @NonNull Long id, @Valid @RequestBody ProductDetailsUpdateDTO dto,
+            Authentication authentication,
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
+        validateNotExternal(authHeader);
+        return productService.updateDetails(id, dto, getUsername(authentication));
     }
 
     @DeleteMapping("/{id}")

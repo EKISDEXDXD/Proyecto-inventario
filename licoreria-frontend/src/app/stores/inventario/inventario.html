@@ -529,19 +529,13 @@
 
       <div class="modal-body">
         <!-- Mensaje de error -->
-        <div *ngIf="editProductError && !canEditProduct" class="alert alert-error">
-          <i class="bx bx-error-circle"></i>
-          <span>{{ editProductError }}</span>
-        </div>
-
-        <!-- Mensaje de validación -->
-        <div *ngIf="editProductError && canEditProduct" class="alert alert-warning">
+        <div *ngIf="editProductError" class="alert alert-warning">
           <i class="bx bx-exclamation-circle"></i>
           <span>{{ editProductError }}</span>
         </div>
 
         <!-- Formulario de edición -->
-        <form *ngIf="canEditProduct" (ngSubmit)="saveEditedProduct()" class="edit-product-form">
+        <form (ngSubmit)="saveEditedProduct()" class="edit-product-form">
           <div class="form-group">
             <label for="edit-name">Nombre del Producto</label>
             <input type="text" 
@@ -563,54 +557,18 @@
                       rows="3"
                       required></textarea>
           </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="edit-cost">Costo</label>
-              <input type="number" 
-                     id="edit-cost"
-                     [(ngModel)]="editProductForm.cost" 
-                     name="cost"
-                     class="form-control"
-                     step="0.01"
-                     min="0"
-                     placeholder="0.00"
-                     required>
-            </div>
-
-            <div class="form-group">
-              <label for="edit-price">Precio de Venta</label>
-              <input type="number" 
-                     id="edit-price"
-                     [(ngModel)]="editProductForm.price" 
-                     name="price"
-                     class="form-control"
-                     step="0.01"
-                     min="0"
-                     placeholder="0.00"
-                     required>
-            </div>
-          </div>
-
-          <!-- Margen de ganancia (solo lectura) -->
-          <div class="form-group info-box" *ngIf="editProductForm.price > editProductForm.cost">
-            <label>Margen de Ganancia</label>
-            <div class="margin-display">
-              <span class="margin-value">{{ ((editProductForm.price - editProductForm.cost) / editProductForm.cost * 100).toFixed(2) }}%</span>
-            </div>
-          </div>
         </form>
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-secondary" 
+        <button type="button" class="btn btn-secondary"
                 (click)="closeEditProductModal()"
                 [disabled]="isEditingProduct">
           Cancelar
         </button>
-        <button class="btn btn-primary" 
+        <button type="button" class="btn btn-primary"
                 (click)="saveEditedProduct()"
-                [disabled]="!canEditProduct || isEditingProduct">
+                [disabled]="isEditingProduct">
           <span *ngIf="!isEditingProduct"><i class="bx bx-check"></i> Guardar Cambios</span>
           <span *ngIf="isEditingProduct"><i class="bx bx-loader-alt bx-spin"></i> Guardando...</span>
         </button>

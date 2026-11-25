@@ -551,6 +551,7 @@ export class ProductGalleryModalComponent implements OnInit, OnChanges, OnDestro
     const mode = target?.mode ?? result?.mode ?? 'LOTE';
 
     const payload = {
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       sources: rawSources.map((item: any) => ({
         productId: item.productId,
         quantity: Number(item.quantity) || 1,
@@ -625,7 +626,11 @@ export class ProductGalleryModalComponent implements OnInit, OnChanges, OnDestro
    * Get placeholder SVG image (always works)
    */
   private getPlaceholderImage(): string {
-    return 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE4IiBmaWxsPSIjYWFhIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+U2luIGltYWdlbjwvdGV4dD48L3N2Zz4=';
+    const isDarkMode = this.document.querySelector('.dark') !== null;
+    const backgroundColor = isDarkMode ? '#3c3c3c' : '#eee';
+    const textColor = isDarkMode ? '#a6a6a6' : '#aaa';
+    const svg = `<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="${backgroundColor}"/><text x="50%" y="50%" font-size="18" fill="${textColor}" text-anchor="middle" dy=".3em">Sin imagen</text></svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
   }
 
   /**

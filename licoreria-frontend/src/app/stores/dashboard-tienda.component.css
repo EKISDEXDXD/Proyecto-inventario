@@ -69,7 +69,7 @@
 }
 
 :host-context(.dark) .store-description {
-  color: #cbd5e1;
+  color: var(--dark-text-secondary);
 }
 
 .address-info {
@@ -119,8 +119,8 @@
 
 
 :host-context(.dark) .header {
-  background: #1a1a2e;
-  border-bottom-color: #2d2d44;
+  background: var(--dark-surface);
+  border-bottom-color: var(--dark-border);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   border-radius: 16px;
 }
@@ -192,7 +192,7 @@
   padding: 2.2rem 2.2rem 2rem 2.2rem;
   margin: 0 0 2.5rem 0;
   text-align: left;
-  background: linear-gradient(120deg, #f8fafc 0%, #e0e7ff 100%);
+  background: var(--store-theme-background, linear-gradient(120deg, #f8fafc 0%, #e0e7ff 100%));
   border-radius: 18px;
   box-shadow: 0 6px 24px rgba(102, 126, 234, 0.08), 0 1.5px 6px rgba(0,0,0,0.04);
   border: 1.5px solid #e8ecf1;
@@ -209,8 +209,8 @@
 }
 
 :host-context(.dark) .page-title-section {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  border-color: #30363d;
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -279,7 +279,7 @@
 }
 
 :host-context(.dark) .store-info-text {
-  color: #cbd5e1;
+  color: var(--dark-text-secondary);
 }
 
 .address-info {
@@ -298,8 +298,8 @@
 }
 
 :host-context(.dark) .address-info {
-  color: #8b949e;
-  background: #1c2128;
+  color: var(--dark-text-secondary);
+  background: var(--dark-surface-raised);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -503,7 +503,7 @@
 }
 
 :host-context(.dark) .store-description {
-  color: #cbd5e1;
+  color: var(--dark-text-secondary);
 }
 
 .store-address {
@@ -536,8 +536,8 @@
 }
 
 :host-context(.dark) .info-box {
-  background: #0f0f1a;
-  border-color: #131313;
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   
 }
@@ -550,7 +550,7 @@
 }
 
 :host-context(.dark) .info-content h3 {
-  color: #f1f5f9;
+  color: var(--dark-text-primary);
 }
 
 .info-content p {
@@ -561,7 +561,7 @@
 }
 
 :host-context(.dark) .info-content p {
-  color: #8b949e;
+  color: var(--dark-text-secondary);
 }
 
 /* Function Cards */
@@ -613,20 +613,20 @@
 }
 
 :host-context(.dark) .card {
-  background: #0f0f1a;
-    border-color: #131313;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 :host-context(.dark) .card:hover {
-  border-color: #2b2b2b;
+  border-color: var(--dark-surface-raised);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   transform: translateY(-8px);
 }
 
 :host-context(.dark) .card.active {
-  border-color: #79c0ff;
-  background: #1c2128;
+  border-color: var(--dark-accent);
+  background: var(--dark-surface-raised);
 }
 
 .card-icon {
@@ -636,7 +636,7 @@
 }
 
 :host-context(.dark) .card-icon {
-  color: #6366f1;
+  color: var(--dark-accent);
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
   
 }
@@ -654,7 +654,7 @@
 }
 
 :host-context(.dark) .card h4 {
-  color: #f0f6fc;
+  color: var(--dark-text-primary);
 }
 
 .card p {
@@ -669,7 +669,7 @@
 }
 
 :host-context(.dark) .card p {
-  color: #8b949e;
+  color: var(--dark-text-secondary);
 }
 
 .content-container {

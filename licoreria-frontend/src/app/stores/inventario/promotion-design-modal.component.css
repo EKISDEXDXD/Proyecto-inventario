@@ -314,11 +314,19 @@
   margin-bottom: 8px;
 }
 
+.field-shortcut-hint {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 11px;
+}
+
 .form-control {
   width: 100%;
   padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid #cbd5e1;
+  font-family: inherit;
   font-size: 14px;
   color: #0f172a;
 }
@@ -627,33 +635,86 @@ textarea.form-control {
 }
 
 :host-context(.dark) .promo-config-modal,
-:host-context(.dark) .promo-config-header,
 :host-context(.dark) .promo-config-actions {
-  background: #1a1a2e;
-  border-color: #2d2d44;
+  background: var(--dark-surface, #242424);
+  border-color: var(--dark-border, #363636);
+}
+
+:host-context(.dark) .promo-config-overlay {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+:host-context(.dark) .promo-config-header {
+  background: var(--dark-surface-raised, #3c3c3c);
+  border-color: var(--dark-border, #363636);
+  color: var(--dark-text-primary, #c9c9c9);
 }
 
 :host-context(.dark) .promo-section-card,
 :host-context(.dark) .promo-product-card,
 :host-context(.dark) .promo-summary-bar div,
 :host-context(.dark) .btn-close,
-:host-context(.dark) .promo-config-actions .btn-outline,
-:host-context(.dark) .form-control {
-  background: #202038;
-  border-color: #3d3d54;
-  color: #f1f5f9;
+:host-context(.dark) .form-control,
+:host-context(.dark) .promo-lote-row,
+:host-context(.dark) .promo-quantity-input {
+  background: var(--dark-surface-raised, #3c3c3c);
+  border-color: var(--dark-border, #363636);
+  color: var(--dark-text-primary, #c9c9c9);
 }
 
 :host-context(.dark) .promo-config-header h3,
 :host-context(.dark) .promo-section-title h4,
 :host-context(.dark) .promo-product-name,
 :host-context(.dark) .promo-summary-bar strong {
-  color: #f8fafc;
+  color: var(--dark-text-primary, #c9c9c9);
 }
 
 :host-context(.dark) .promo-section-title,
 :host-context(.dark) .promo-config-actions {
-  border-color: #2d2d44;
+  border-color: var(--dark-border, #363636);
+}
+
+:host-context(.dark) .promo-config-header p,
+:host-context(.dark) .promo-product-meta,
+:host-context(.dark) .promo-lotes-header span,
+:host-context(.dark) .promo-lote-stock,
+:host-context(.dark) .promo-lotes-loading {
+  color: var(--dark-text-secondary, #a6a6a6);
+}
+
+:host-context(.dark) .promo-quantity-btn {
+  background: rgba(116, 116, 230, 0.16);
+  border-color: rgba(116, 116, 230, 0.36);
+  color: #c4c4ff;
+}
+
+:host-context(.dark) .promo-quantity-btn:hover {
+  background: rgba(116, 116, 230, 0.25);
+}
+
+:host-context(.dark) .promo-summary-bar div:nth-child(2) {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+:host-context(.dark) .promo-summary-bar div:nth-child(2) strong {
+  color: #a7f3d0;
+}
+
+:host-context(.dark) .promo-warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fed7aa;
+}
+
+:host-context(.dark) .promo-config-actions button.btn.btn-outline {
+  background: var(--dark-surface-raised, #3c3c3c) !important;
+  border-color: var(--dark-border, #363636) !important;
+  color: var(--dark-text-primary, #c9c9c9) !important;
+}
+
+:host-context(.dark) .promo-config-actions button.btn.btn-outline:hover {
+  background: #484848 !important;
 }
 
 @media (max-width: 640px) {

@@ -17,7 +17,7 @@
 }
 
 :host-context(.dark) .stores-container {
-    background: #0f0f1a;
+    background: var(--dark-background);
     border-radius: 16px;
 
 }
@@ -36,8 +36,8 @@
 }
 
 :host-context(.dark) .header {
-  background: #1a1a2e;
-  border-bottom-color: #2d2d44;
+  background: var(--dark-surface);
+  border-bottom-color: var(--dark-border);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   border-radius: 16px;
 }
@@ -87,7 +87,7 @@
 }
 
 :host-context(.dark) .header-title h1 {
-    color: #f1f5f9;
+    color: var(--dark-text-primary);
 }
 
 .header-subtitle {
@@ -98,7 +98,7 @@
 }
 
 :host-context(.dark) .header-subtitle {
-    color: #cbd5e1;
+    color: var(--dark-text-secondary);
 }
 
 /* ============ PAGE TITLE SECTION ============ */
@@ -122,7 +122,7 @@
 }
 
 :host-context(.dark) .page-title {
-    color: #f1f5f9;
+    color: var(--dark-text-primary);
 }
 
 .page-title i {
@@ -138,7 +138,7 @@
 }
 
 :host-context(.dark) .page-subtitle {
-    color: #cbd5e1;
+    color: var(--dark-text-secondary);
 }
 
 /* ============ CONTENT ============ */
@@ -170,7 +170,7 @@
 }
 
 :host-context(.dark) .empty-state h2 {
-    color: #f1f5f9;
+    color: var(--dark-text-primary);
 }
 
 .empty-state p {
@@ -180,7 +180,7 @@
 }
 
 :host-context(.dark) .empty-state p {
-    color: #cbd5e1;
+    color: var(--dark-text-secondary);
 }
 
 /* Stores Grid */
@@ -271,13 +271,22 @@
 }
 
 :host-context(.dark) .store-card {
-    background: #1a1a2e;
-    border-color: #2d2d44;
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+:host-context(.dark) .store-card.skeleton {
+    border-top-color: var(--dark-border);
+}
+
+:host-context(.dark) .skeleton-line {
+    background: linear-gradient(90deg, #303030 25%, #3c3c3c 50%, #303030 75%);
+    background-size: 200% 100%;
+}
+
 :host-context(.dark) .store-card:hover {
-    border-color: #3d3d54;
+    border-color: var(--dark-surface-raised);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
@@ -292,7 +301,7 @@
 }
 
 :host-context(.dark) .card-header {
-    border-bottom-color: #2d2d44;
+    border-bottom-color: var(--dark-border);
 }
 
 .store-info {
@@ -312,7 +321,7 @@
 }
 
 :host-context(.dark) .card-header h3 {
-    color: #f1f5f9;
+    color: var(--dark-text-primary);
 }
 
 .external-badge {
@@ -338,7 +347,7 @@
 }
 
 :host-context(.dark) .store-description {
-    color: #cbd5e1;
+    color: var(--dark-text-secondary);
 }
 
 /* Card Menu */
@@ -371,7 +380,7 @@
 }
 
 :host-context(.dark) .menu-btn:hover {
-    background: #2d2d44;
+    background: var(--dark-surface-raised);
     color: #c4b5fd;
 }
 
@@ -407,9 +416,9 @@
 }
 
 :host-context(.dark) .dropdown-menu {
-    background: #1a1a2e;
-    border-color: #3d3d54;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 @keyframes slideDown {
@@ -449,12 +458,12 @@
 }
 
 :host-context(.dark) .dropdown-item {
-    color: #ffffff;
-    border-bottom-color: rgba(255, 255, 255, 0.2);
+    color: var(--dark-text-primary);
+    border-bottom-color: var(--dark-border);
 }
 
 :host-context(.dark) .dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--dark-surface-raised);
     color: #ffffff;
 }
 
@@ -481,7 +490,7 @@
 }
 
 :host-context(.dark) .dropdown-item.delete:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--dark-surface-raised);
     color: #ffffff;
 }
 
@@ -490,7 +499,7 @@
 }
 
 :host-context(.dark) .dropdown-item.edit:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--dark-surface-raised);
     color: #ffffff;
 }
 
@@ -523,7 +532,7 @@
 }
 
 :host-context(.dark) .detail-label {
-    color: #64748b;
+    color: var(--dark-text-secondary);
 }
 
 .detail-value {
@@ -533,7 +542,7 @@
 }
 
 :host-context(.dark) .detail-value {
-    color: #f1f5f9;
+    color: var(--dark-text-primary);
 }
 
 /* Card Footer */
@@ -603,40 +612,48 @@
     }
 
     .card-header {
-        padding: 0.875rem;
-        gap: 0.5rem;
+        padding: 1rem;
+        gap: 0.6rem;
         overflow: visible;
         position: relative;
     }
 
     .card-header h3 {
-        font-size: 1.1rem;
+        font-size: 1.4rem;
+    }
+
+    .store-description {
+        font-size: 1.15rem;
+    }
+
+    .external-badge {
+        font-size: 0.9rem;
     }
 
     .card-body {
-        padding: 0.875rem;
-        gap: 0.75rem;
+        padding: 1rem;
+        gap: 0.85rem;
     }
 
     .store-detail {
-        gap: 0.125rem;
+        gap: 0.25rem;
     }
 
     .detail-label {
-        font-size: 0.7rem;
+        font-size: 0.95rem;
     }
 
     .detail-value {
-        font-size: 0.85rem;
+        font-size: 1.15rem;
     }
 
     .card-footer {
-        padding: 0.5rem 0.875rem 0.875rem 0.875rem;
+        padding: 0.75rem 1rem 1rem;
     }
 
     .primary-btn {
-        padding: 0.75rem 0.875rem;
-        font-size: 0.875rem;
+        padding: 0.8rem 1rem;
+        font-size: 1.15rem;
     }
 
     /* Menu Button - Mobile */
@@ -788,12 +805,12 @@
     }
 
     .stores-content {
-        padding: 0.75rem;
+        padding: 1rem;
     }
 
     .stores-grid {
       grid-template-columns: 1fr;
-      gap: 0.75rem;
+      gap: 1rem;
     }
 
     .store-card {
@@ -801,47 +818,47 @@
     }
 
     .card-header {
-        padding: 0.7rem;
-        gap: 0.4rem;
+        padding: 1rem;
+        gap: 0.55rem;
     }
 
     .card-header h3 {
-        font-size: 1rem;
+        font-size: 1.3rem;
     }
 
     .store-description {
-        font-size: 0.75rem;
+        font-size: 1.05rem;
     }
 
     .external-badge {
-        font-size: 0.65rem;
+        font-size: 0.85rem;
         padding: 0.2rem 0.4rem;
     }
 
     .card-body {
-        padding: 0.7rem;
-        gap: 0.5rem;
+        padding: 1rem;
+        gap: 0.75rem;
     }
 
     .store-detail {
-        gap: 0.1rem;
+        gap: 0.2rem;
     }
 
     .detail-label {
-        font-size: 0.65rem;
+        font-size: 0.85rem;
     }
 
     .detail-value {
-        font-size: 0.8rem;
+        font-size: 1.05rem;
     }
 
     .card-footer {
-        padding: 0.5rem 0.7rem;
+        padding: 0.85rem 1rem;
     }
 
     .primary-btn {
-        padding: 0.6rem;
-        font-size: 0.8rem;
+        padding: 0.75rem;
+        font-size: 1.05rem;
         border-radius: 8px;
     }
 
@@ -897,7 +914,7 @@
     }
 
     .stores-content {
-        padding: 0.6rem;
+        padding: 0.9rem;
     }
 
     .back-btn {
@@ -910,37 +927,41 @@
     }
 
     .card-header {
-        padding: 0.6rem;
+        padding: 1rem;
     }
 
     .card-header h3 {
-        font-size: 0.9rem;
+        font-size: 1.3rem;
     }
 
     .store-description {
-        font-size: 0.7rem;
+        font-size: 1rem;
     }
 
     .card-body {
-        padding: 0.6rem;
-        gap: 0.4rem;
+        padding: 1rem;
+        gap: 0.7rem;
+    }
+
+    .store-detail {
+        gap: 0.2rem;
     }
 
     .detail-label {
-        font-size: 0.6rem;
+        font-size: 0.8rem;
     }
 
     .detail-value {
-        font-size: 0.75rem;
+        font-size: 1rem;
     }
 
     .card-footer {
-        padding: 0.4rem 0.6rem;
+        padding: 0.85rem 1rem;
     }
 
     .primary-btn {
-        padding: 0.5rem;
-        font-size: 0.75rem;
+        padding: 0.75rem;
+        font-size: 1rem;
     }
 
     .menu-btn {

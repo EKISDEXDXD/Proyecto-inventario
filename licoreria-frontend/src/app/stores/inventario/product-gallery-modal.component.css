@@ -25,27 +25,27 @@
 
 /* Dark Mode Variables */
 :host-context(.dark) {
-  --color-primary: #6366f1;
-  --color-primary-dark: #4f46e5;
-  --color-primary-light: #818cf8;
+  --color-primary: var(--dark-accent, #7474e6);
+  --color-primary-dark: #5f5fc9;
+  --color-primary-light: #8c8cf4;
   --color-success: #10b981;
   --color-success-dark: #059669;
   --color-danger: #ef4444;
   --color-danger-dark: #dc2626;
   --color-warning: #f59e0b;
-  --color-background: #0f1729;
-  --color-surface: #1a1f3a;
-  --color-surface-secondary: #252d47;
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #cbd5e1;
-  --color-text-tertiary: #94a3b8;
- 
-  --color-border-light: #475569;
+  --color-background: var(--dark-background, #181818);
+  --color-surface: var(--dark-surface, #242424);
+  --color-surface-secondary: var(--dark-surface-raised, #3c3c3c);
+  --color-text-primary: var(--dark-text-primary, #c9c9c9);
+  --color-text-secondary: var(--dark-text-secondary, #a6a6a6);
+  --color-text-tertiary: var(--dark-text-secondary, #a6a6a6);
+  --color-border: var(--dark-border, #363636);
+  --color-border-light: var(--dark-border, #363636);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.8);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.8);
   --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.9);
   --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.95);
-  --shadow-hover: 0 8px 24px rgba(99, 102, 241, 0.3);
+  --shadow-hover: 0 8px 24px rgba(116, 116, 230, 0.24);
 }
 
 /* ==================== OVERLAY & MODAL ==================== */
@@ -2666,4 +2666,188 @@
 
 :host-context(.dark) .btn-success:hover {
   background: #059669;
+}
+
+:host-context(.dark) .gallery-modal-overlay {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+:host-context(.dark) .gallery-modal-content {
+  background: var(--dark-surface, #242424);
+  border: 1px solid var(--dark-border, #363636);
+  color: var(--dark-text-primary, #c9c9c9);
+}
+
+:host-context(.dark) .gallery-modal-header {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+:host-context(.dark) .gallery-sidebar,
+:host-context(.dark) .gallery-search,
+:host-context(.dark) .gallery-main,
+:host-context(.dark) .gallery-container,
+:host-context(.dark) .gallery-sidebar.mobile-tags-open {
+  background: var(--dark-background, #181818);
+  border-color: var(--dark-border, #363636);
+}
+
+:host-context(.dark) .gallery-search,
+:host-context(.dark) .gallery-sidebar {
+  background: var(--dark-surface, #242424);
+}
+
+:host-context(.dark) .section-header {
+  border-color: var(--dark-border, #363636);
+}
+
+:host-context(.dark) .section-header h3,
+:host-context(.dark) .search-label,
+:host-context(.dark) .tag-label {
+  color: var(--dark-text-primary, #c9c9c9);
+}
+
+:host-context(.dark) .new-tag-form,
+:host-context(.dark) .search-input-group,
+:host-context(.dark) .form-control,
+:host-context(.dark) .search-input,
+:host-context(.dark) .tag-item {
+  background: var(--dark-surface-raised, #3c3c3c);
+  border-color: var(--dark-border, #363636);
+  color: var(--dark-text-primary, #c9c9c9);
+}
+
+:host-context(.dark) .form-control:focus,
+:host-context(.dark) .search-input-group:focus-within {
+  background: var(--dark-surface-raised, #3c3c3c);
+  border-color: var(--dark-accent, #7474e6);
+  box-shadow: 0 0 0 3px rgba(116, 116, 230, 0.16);
+}
+
+:host-context(.dark) .form-control::placeholder,
+:host-context(.dark) .search-input::placeholder {
+  color: var(--dark-text-secondary, #a6a6a6);
+}
+
+:host-context(.dark) .search-input-group i,
+:host-context(.dark) .search-label i,
+:host-context(.dark) .filter-badge i {
+  color: var(--dark-accent, #7474e6);
+}
+
+:host-context(.dark) .search-badge,
+:host-context(.dark) .filter-badge {
+  background: var(--dark-surface-raised, #3c3c3c);
+  border-color: var(--dark-border, #363636);
+  color: var(--dark-text-primary, #c9c9c9);
+}
+
+:host-context(.dark) .tag-item:hover,
+:host-context(.dark) .tag-item.touch-selected {
+  background: rgba(116, 116, 230, 0.14);
+  border-color: var(--dark-accent, #7474e6);
+}
+
+:host-context(.dark) .gallery-container {
+  background: var(--dark-background, #181818);
+}
+
+:host-context(.dark) .product-card {
+  background: var(--dark-surface, #242424);
+  border-color: var(--dark-border, #363636);
+}
+
+:host-context(.dark) .product-card:hover {
+  border-color: var(--dark-accent, #7474e6);
+}
+
+:host-context(.dark) .product-card.drag-over {
+  background: rgba(116, 116, 230, 0.16);
+  border-color: var(--dark-accent, #7474e6);
+}
+
+:host-context(.dark) .product-card.touch-target {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+:host-context(.dark) .product-name {
+  color: var(--dark-text-primary, #c9c9c9);
+}
+
+:host-context(.dark) .product-description,
+:host-context(.dark) .price-label {
+  color: var(--dark-text-secondary, #a6a6a6);
+}
+
+:host-context(.dark) .product-image-container {
+  background: var(--dark-surface-raised, #3c3c3c);
+}
+
+:host-context(.dark) .product-prices {
+  background: rgba(116, 116, 230, 0.08);
+  border-color: var(--dark-border, #363636);
+}
+
+:host-context(.dark) .price-value {
+  color: var(--dark-text-primary, #c9c9c9);
+}
+
+:host-context(.dark) .tag-badge {
+  background: rgba(116, 116, 230, 0.16);
+  border-color: rgba(116, 116, 230, 0.35);
+  color: #c4c4ff;
+}
+
+:host-context(.dark) .tag-badge:hover {
+  background: rgba(116, 116, 230, 0.24);
+}
+
+:host-context(.dark) .help-box-primary {
+  background: rgba(116, 116, 230, 0.12);
+  border-color: rgba(116, 116, 230, 0.32);
+}
+
+:host-context(.dark) .hint-box-warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+:host-context(.dark) .empty-tags-drop-zone {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+
+.empty-tags-drop-zone {
+  background: #f0fdf4;
+  border: 1px dashed #86efac;
+  color: #15803d;
+}
+
+:host-context(.dark) .mobile-tags-toggle {
+  background: var(--dark-surface-raised, #3c3c3c);
+  border-color: var(--dark-border, #363636);
+  color: var(--dark-text-primary, #c9c9c9);
+}
+
+:host-context(.dark) .mobile-tags-toggle.active {
+  background: rgba(116, 116, 230, 0.16);
+  border-color: var(--dark-accent, #7474e6);
+}
+
+:host-context(.dark) .promo-builder,
+:host-context(.dark) .promo-builder-body,
+:host-context(.dark) .promo-drop-zone,
+:host-context(.dark) .promo-product-item {
+  background: var(--dark-surface, #242424);
+  border-color: var(--dark-border, #363636);
+}
+
+:host-context(.dark) .promo-builder {
+  background: linear-gradient(145deg, rgba(244, 114, 182, 0.1), #242424 50%, rgba(244, 114, 182, 0.06));
+}
+
+:host-context(.dark) .promo-product-item span,
+:host-context(.dark) .promo-builder-body {
+  color: var(--dark-text-primary, #c9c9c9);
 }

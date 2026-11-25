@@ -20,6 +20,52 @@ describe('Movimientos', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should restore the last used active payment method for the current user and store', () => {
+    component.userId = 7;
+    component.storeId = 4;
+    const method = {
+      id: 12,
+      name: 'QR',
+      type: 'QR',
+      imageUrl: null,
+      color: '#6366F1',
+      isActive: true,
+      createdAt: '',
+      updatedAt: ''
+    };
+    const storageKey = component['getLastUsedPaymentMethodStorageKey']();
+    localStorage.setItem(storageKey, String(method.id));
+
+    component.restoreLastUsedPaymentMethod([method]);
+
+    expect(component.selectedPaymentMethod).toEqual(method);
+    expect(component.selectedPaymentMethodConfigId).toBe(method.id);
+    localStorage.removeItem(storageKey);
+  });
+
+  it('should remember a payment method scoped to the current user and store', () => {
+    component.userId = 7;
+    component.storeId = 4;
+    const storageKey = component['getLastUsedPaymentMethodStorageKey']();
+
+    component['rememberLastUsedPaymentMethod'](12);
+
+    expect(localStorage.getItem(storageKey)).toBe('12');
+    localStorage.removeItem(storageKey);
+  });
+
+  it('should discard a remembered payment method that is no longer active', () => {
+    component.userId = 7;
+    component.storeId = 4;
+    const storageKey = component['getLastUsedPaymentMethodStorageKey']();
+    localStorage.setItem(storageKey, '12');
+
+    component.restoreLastUsedPaymentMethod([]);
+
+    expect(component.selectedPaymentMethod).toBeNull();
+    expect(localStorage.getItem(storageKey)).toBeNull();
+  });
+
   it('should count only purchase and sale reasons in the stats grid', () => {
     component.transactions = [
       { id: 1, type: 'ENTRADA', reason: 'COMPRA', dateTime: new Date().toISOString() },
@@ -33,6 +79,27 @@ describe('Movimientos', () => {
 
     expect(component.entradasCount).toBe(1);
     expect(component.salidasCount).toBe(1);
+  });
+
+  it('should count today sales beyond the paginated history results', () => {
+    const dateTime = new Date();
+    component.transactions = Array.from({ length: 50 }, (_, index) => ({
+      id: index + 1,
+      type: 'SALIDA',
+      reason: 'VENTA',
+      dateTime
+    }));
+    component['todayStatsTransactions'] = Array.from({ length: 57 }, (_, index) => ({
+      id: index + 1,
+      type: 'SALIDA',
+      reason: 'VENTA',
+      dateTime
+    }));
+
+    component.applyFilters();
+
+    expect(component.salidasCount).toBe(57);
+    expect(component.todaySalidas).toHaveLength(57);
   });
 
   it('should open today movement modals when the history is collapsed', () => {
@@ -170,5 +237,53 @@ describe('Movimientos', () => {
 
   it('should keep the movement history collapsed by default', () => {
     expect(component.showHistoryList).toBe(false);
+  });
+
+  it('should update the selected cart item instead of adding a duplicate', () => {
+    const product = { id: 42, name: 'Cerveza', price: 18 };
+    component.products = [product];
+    component.cartItems = [{
+      tempId: 123,
+      productId: 42,
+      productName: 'Cerveza',
+      type: 'SALIDA',
+      quantity: 1,
+      reason: 'VENTA'
+    }];
+    component.editingCartItemIndex = 0;
+    component.movement = { type: 'SALIDA', productId: 42, quantity: 4, reason: 'AJUSTE' };
+    component.selectedProductForImage = product;
+
+    component.addToCart();
+
+    expect(component.cartItems).toHaveLength(1);
+    expect(component.cartItems[0].tempId).toBe(123);
+    expect(component.cartItems[0].quantity).toBe(4);
+    expect(component.cartItems[0].reason).toBe('AJUSTE');
+    expect(component.editingCartItemIndex).toBeNull();
+  });
+
+  it('should load a cart item and its selected lot into the movement form', () => {
+    component.products = [
+      { id: 42, name: 'Cerveza', parentId: null, isActiveForSale: false, isActive: true },
+      { id: 43, name: 'Cerveza lote', parentId: 42, isActiveForSale: true, isActive: true }
+    ];
+    component.cartItems = [{
+      productId: 43,
+      type: 'SALIDA',
+      quantity: 2,
+      reason: 'VENTA'
+    }];
+
+    component.editCartItem(0);
+
+    expect(component.editingCartItemIndex).toBe(0);
+    expect(component.movement).toEqual({
+      type: 'SALIDA',
+      productId: 43,
+      quantity: 2,
+      reason: 'VENTA'
+    });
+    expect(component.selectedLoteId).toBe(43);
   });
 });

@@ -60,10 +60,40 @@ export class PromotionDesignModalComponent implements OnChanges {
   totalCost = 0;
   totalFinal = 0;
 
+  get hasSingleSelectedProduct(): boolean {
+    return this.products.length === 1;
+  }
+
+  get hasSingleSelectedProductDescription(): boolean {
+    return this.hasSingleSelectedProduct && !!String(this.products[0]?.description ?? '').trim();
+  }
+
   constructor(
     private lotesService: LotesService,
     private cdr: ChangeDetectorRef
   ) {}
+
+  useSelectedProductName(): void {
+    const product = this.getSingleSelectedProduct();
+    if (!product || this.promotionName.trim()) {
+      return;
+    }
+
+    this.promotionName = String(product.name ?? '');
+  }
+
+  useSelectedProductDescription(): void {
+    const product = this.getSingleSelectedProduct();
+    if (!product || this.promotionDescription.trim()) {
+      return;
+    }
+
+    this.promotionDescription = String(product.description ?? '');
+  }
+
+  private getSingleSelectedProduct(): any | null {
+    return this.hasSingleSelectedProduct ? this.products[0] : null;
+  }
 
   ngOnChanges(changes: SimpleChanges) {
     const opened = changes['isOpen']?.currentValue === true;

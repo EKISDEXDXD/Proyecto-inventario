@@ -18,7 +18,16 @@
         <div class="promo-field-grid">
           <div class="promo-full-width">
             <label class="field-label">Nombre del producto</label>
-            <input type="text" class="form-control" [(ngModel)]="promotionName" placeholder="Ej. Combo mixto" />
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="promotionName"
+              (focus)="useSelectedProductName()"
+              placeholder="Ej. Combo mixto"
+            />
+            <small *ngIf="hasSingleSelectedProduct && !promotionName" class="field-shortcut-hint">
+              Haz clic para usar el nombre del producto seleccionado.
+            </small>
           </div>
           <div class="promo-full-width">
             <label class="field-label">Descripción de la promoción</label>
@@ -26,8 +35,12 @@
               class="form-control"
               rows="3"
               [(ngModel)]="promotionDescription"
+              (focus)="useSelectedProductDescription()"
               placeholder="Ej. Incluye 2 bebidas + 1 snack con precio especial para esta semana"
             ></textarea>
+            <small *ngIf="hasSingleSelectedProductDescription && !promotionDescription" class="field-shortcut-hint">
+              Haz clic para copiar la descripción del producto.
+            </small>
           </div>
           <div>
             <label class="field-label">Modo destino</label>

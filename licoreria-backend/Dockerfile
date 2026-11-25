@@ -1,6 +1,6 @@
 # ============ ETAPA 1: BUILD ============
-# Usamos Maven 3.9 con JDK 21 para compilar
-FROM maven:3.9-eclipse-temurin-21 AS builder
+# Usamos Maven 3.9 con JDK 25 para compilar
+FROM maven:3.9-eclipse-temurin-25 AS builder
 
 # Establecemos el directorio de trabajo
 WORKDIR /app
@@ -15,8 +15,8 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # ============ ETAPA 2: RUNTIME ============
-# Usamos JDK 21 (más ligero que el Maven anterior)
-FROM eclipse-temurin:21-jre-alpine
+# Usamos JRE 25 (más ligero que la imagen Maven anterior)
+FROM eclipse-temurin:25-jre-alpine
 
 # Establecemos el directorio de trabajo
 WORKDIR /app

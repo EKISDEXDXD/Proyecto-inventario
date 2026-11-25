@@ -3,41 +3,45 @@
   width: 100%;
 }
 
-/* Contenedor principal */
+/* Estructura principal */
 .home-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-height: 100vh;
   margin: 0;
-  background: #f8f9fa;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  display: flex;
-  flex-direction: column;
   padding-left: 300px;
-  transition: padding-left .3s ease;
+  background: #f8f9fa;
   color: #333;
-  position: relative;
-  z-index: 1;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: padding-left 0.3s ease;
 }
 
 .home-container.close {
   padding-left: 88px;
 }
 
-/* Modo Oscuro */
 .home-container.dark {
-  background: #0f0f1a;
+  --dark-background: #181818;
+  --dark-surface: #242424;
+  --dark-surface-raised: #3c3c3c;
+  --dark-border: #363636;
+  --dark-text-primary: #c9c9c9;
+  --dark-text-secondary: #a6a6a6;
+  --dark-accent: #7474e6;
+  background: var(--dark-background);
 }
 
-/* Main content */
 .main-content {
-  padding: 4rem 3rem;
-  width: 100%;
-  transition: padding-left 0.3s ease;
   position: relative;
   z-index: 1;
-  overflow: visible;
+  width: 100%;
+  padding: 4rem 3rem;
 }
 
+/* Navegación contextual de la tienda */
 .store-nav-bubble {
   position: fixed;
   top: 30%;
@@ -46,11 +50,6 @@
   width: 64px;
   height: 64px;
   transform: translateY(-50%);
-  transition: right 0.3s ease;
-}
-
-.store-nav-bubble.open {
-  right: 0;
 }
 
 .store-nav-toggle,
@@ -61,7 +60,11 @@
   border: 1px solid rgba(79, 70, 229, 0.2);
   border-radius: 50%;
   cursor: pointer;
-  transition: transform 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
 }
 
 .store-nav-toggle {
@@ -107,16 +110,16 @@
 
 .store-nav-option {
   position: absolute;
-  left: 9px;
   bottom: 9px;
+  left: 9px;
   width: 46px;
   height: 46px;
   background: white;
   color: #4f46e5;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.18);
   opacity: 0;
   pointer-events: none;
   transform: translate(0, 0) scale(0.4);
-  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.18);
   font-size: 21px;
 }
 
@@ -126,24 +129,37 @@
   transform: scale(1);
 }
 
-.store-nav-options.open .option-dashboard { transform: translate(-10px, -70px) scale(1); }
-.store-nav-options.open .option-agenda { transform: translate(-50px, -108px) scale(1); }
-.store-nav-options.open .option-inventory { transform: translate(-70px, -60px) scale(1); }
-.store-nav-options.open .option-gallery { transform: translate(-130px, -70px) scale(1); }
-.store-nav-options.open .option-movements { transform: translate(-112px, -20px) scale(1); }
-.store-nav-options.open .option-export { transform: translate(-70px, 32px) scale(1); }
+.store-nav-options.open .option-dashboard {
+  transform: translate(-10px, -70px) scale(1);
+}
+
+.store-nav-options.open .option-agenda {
+  transform: translate(-50px, -108px) scale(1);
+}
+
+.store-nav-options.open .option-inventory {
+  transform: translate(-70px, -60px) scale(1);
+}
+
+.store-nav-options.open .option-gallery {
+  transform: translate(-130px, -70px) scale(1);
+}
+
+.store-nav-options.open .option-movements {
+  transform: translate(-112px, -20px) scale(1);
+}
+
+.store-nav-options.open .option-export {
+  transform: translate(-70px, 32px) scale(1);
+}
 
 .store-nav-option:hover,
 .store-nav-option:focus-visible {
+  z-index: 3;
   background: #eef2ff;
   box-shadow: 0 6px 14px rgba(79, 70, 229, 0.2);
   outline: none;
-  z-index: 3;
   scale: 1.08;
-}
-
-.home-container.dark .store-nav-bubble {
-  color: #cbd5e1;
 }
 
 .home-container.dark .store-nav-option {
@@ -152,27 +168,16 @@
   color: #a5b4fc;
 }
 
-@media (max-width: 768px) {
-  .store-nav-bubble {
-    top: 84%;
-    right: 0;
-  }
-
-  .store-nav-bubble:not(.open) .store-nav-toggle {
-    transform: translateX(22px);
-  }
-}
-
-/* Menu Overlay for Mobile */
+/* Menú lateral */
 .menu-overlay {
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 999;
+  display: none;
   width: 100%;
   height: 100vh;
   background: rgba(0, 0, 0, 0.5);
-  display: none;
-  z-index: 999;
   pointer-events: none;
 }
 
@@ -181,29 +186,22 @@
   pointer-events: auto;
 }
 
-/* ========================================================================
-   SIDEBAR MENU STYLES
-   ======================================================================== */
-
 .menu-main {
-  height: 100vh;
-  background-color: white;
   position: fixed;
   top: 0;
   left: 0;
-  width: 300px;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
   z-index: 1000;
-  transition: width 0.3s ease, background-color 0.3s ease;
   display: flex;
   flex-direction: column;
+  width: 300px;
+  height: 100vh;
   overflow: visible;
+  background-color: white;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
   pointer-events: auto;
-}
-
-.home-container.dark .menu-main {
-  background-color: #18191a;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .menu-main.close {
@@ -211,19 +209,11 @@
   pointer-events: auto;
 }
 
-/* Ocultar scrollbar cuando menú está cerrado */
-.menu-main.close .menu-site {
-  overflow-y: hidden;
+.home-container.dark .menu-main {
+  background-color: var(--dark-background);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
 }
 
-/* Desactivar interacción cuando menú está fuera de vista en móvil */
-@media (max-width: 768px) {
-  .menu-main:not(.open) {
-    pointer-events: none;
-  }
-}
-
-/* Menu Header */
 .menu-main .text-header-menu {
   position: relative;
   display: flex;
@@ -238,14 +228,14 @@
 }
 
 .menu-main .logo-box {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  height: 50px;
-  width: 50px;
-  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
   font-size: 1.2rem;
   font-weight: bold;
 }
@@ -256,95 +246,94 @@
 }
 
 .menu-main .name {
+  color: #333;
   font-size: 1.5rem;
   font-weight: bold;
-  color: #333;
   transition: color 0.3s ease;
 }
 
 .menu-main .profession {
-  font-size: 1.1rem;
   color: #707070;
+  font-size: 1.1rem;
 }
 
 .home-container.dark .menu-main .name {
-  color: #f6f5ff;
+  color: var(--dark-text-primary);
 }
 
 .home-container.dark .menu-main .profession {
-  color: #ccc;
+  color: var(--dark-text-secondary);
 }
 
 .menu-main .toggle-btn {
   position: absolute;
   top: 50%;
   right: -15px;
-  transform: translateY(-50%);
-  height: 30px;
-  width: 30px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
   cursor: pointer;
+  font-size: 24px;
 }
 
-/* Menu Links Container */
 .menu-main .menu-site {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-top: 10px;
-  z-index: 2001;
   position: relative;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  flex: 1;
   max-height: calc(100vh - 50px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-top: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
+.menu-main.close .menu-site {
+  overflow-y: hidden;
+}
 
-/* Ocultar scrollbar en Chrome, Safari y Edge (webkit) */
-.menu-main .menu-site::-webkit-scrollbar {
+.menu-main .menu-site::-webkit-scrollbar,
+.menu-main .bottom-content::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
 }
 
 .menu-main .menu {
+  position: relative;
   display: flex;
   flex-direction: column;
-  position: relative;
-  z-index: 2001;
 }
 
 .menu-main .menu-link {
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .menu-main .nav-link {
-  height: 60px;
+  position: relative;
   display: flex;
   align-items: center;
+  height: 60px;
   margin: 5px 10px;
   padding-left: 4px;
   border-radius: 6px;
   transition: background-color 0.3s ease;
-  position: relative;
-  z-index: 2001;
 }
 
 .menu-main .menu-section-title {
   margin: 1.5rem 0 0.5rem 19px;
+  color: #94a3b8;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #94a3b8;
-  text-transform: uppercase;
   letter-spacing: 0.15em;
+  text-transform: uppercase;
   transition: opacity 0.3s ease;
 }
 
@@ -358,19 +347,19 @@
 }
 
 .menu-main .nav-link a {
-  text-decoration: none;
   display: flex;
   align-items: center;
   width: 100%;
   gap: 15px;
+  text-decoration: none;
 }
 
 .menu-main .nav-link i {
-  font-size: 32px;
-  color: #707070;
-  min-width: 50px;
   display: flex;
   justify-content: center;
+  min-width: 50px;
+  color: #707070;
+  font-size: 32px;
   transition: color 0.3s ease;
 }
 
@@ -380,16 +369,18 @@
 }
 
 .menu-main .nav-text {
+  color: #707070;
   font-size: 20px;
   font-weight: 500;
-  color: #707070;
-  transition: color 0.3s ease, opacity 0.2s ease;
+  transition:
+    color 0.3s ease,
+    opacity 0.2s ease;
   white-space: nowrap;
 }
 
 .home-container.dark .menu-main .nav-link i,
 .home-container.dark .menu-main .nav-text {
-  color: #ccc;
+  color: var(--dark-text-primary);
 }
 
 .menu-main.close .nav-text,
@@ -400,57 +391,48 @@
   pointer-events: none;
 }
 
-/* Bottom Content */
 .menu-main .bottom-content {
-  margin-top: auto;
-  padding-bottom: 10px;
-  width: 100%;
-  position: relative;
-  z-index: 2001;
   flex-shrink: 0;
-  pointer-events: auto;
-  overflow-y: auto;
+  width: 100%;
   max-height: 200px;
+  margin-top: auto;
+  overflow-y: auto;
+  padding-bottom: 10px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.menu-main .bottom-content::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
 .menu-main .mode {
-  background-color: #f0f2ff;
+  position: relative;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   height: 50px;
-  
-  border-radius: 6px;
   padding-left: 19px;
-  transition: background-color 0.3s ease, padding-left 0.3s ease;
-  position: relative;
-  z-index: 2001;
-  flex-shrink: 0;
+  border-radius: 6px;
+  background-color: #f0f2ff;
+  transition:
+    background-color 0.3s ease,
+    padding-left 0.3s ease;
+  cursor: pointer;
 }
 
 .home-container.dark .mode {
-  background-color: #3a3b3c;
+  background-color: var(--dark-surface-raised);
 }
 
 .menu-main .sun-moon {
-  height: 50px;
-  width: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 50px;
+  height: 50px;
 }
 
 .menu-main .sun-moon i {
   position: absolute;
-  font-size: 28px;
   color: #707070;
+  font-size: 28px;
   transition: all 0.3s ease;
 }
 
@@ -459,15 +441,19 @@
 }
 
 .menu-main .mode-text {
+  color: #707070;
   font-size: 18px;
   font-weight: 500;
-  color: #707070;
-  white-space: nowrap;
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
 .home-container.dark .mode-text {
-  color: #ccc;
+  color: var(--dark-text-primary);
+}
+
+.home-container.dark .sun-moon i {
+  color: var(--dark-text-secondary);
 }
 
 .menu-main .toggle-switch {
@@ -476,8 +462,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
   width: 60px;
+  height: 100%;
   cursor: pointer;
 }
 
@@ -487,34 +473,24 @@
 
 .toggle-switch .switch {
   position: absolute;
-  height: 22px;
   width: 40px;
+  height: 22px;
   border-radius: 25px;
   background-color: #ddd;
   transition: background-color 0.3s ease;
 }
 
 .switch::before {
-  content: '';
   position: absolute;
-  height: 15px;
-  width: 15px;
-  border-radius: 50%;
   top: 50%;
   left: 5px;
+  width: 15px;
+  height: 15px;
   transform: translateY(-50%);
+  border-radius: 50%;
   background-color: white;
+  content: '';
   transition: left 0.3s ease;
-}
-
-/* Dark Mode Styles */
-.home-container.dark {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-}
-
-.home-container.dark .header {
-  background-color: rgba(0, 0, 0, 0.2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .home-container.dark .switch::before {
@@ -522,7 +498,7 @@
 }
 
 .home-container.dark .switch {
-  background-color: #667eea;
+  background-color: var(--dark-accent);
 }
 
 .home-container.dark .sun-moon i.sun {
@@ -533,7 +509,7 @@
   opacity: 0;
 }
 
-/* Responsive */
+/* Tabletas */
 @media (max-width: 1200px) {
   .home-container {
     padding-left: 0;
@@ -548,54 +524,55 @@
   }
 }
 
+/* Móviles */
 @media (max-width: 768px) {
-  .home-container {
-    padding-left: 0;
-  }
-
-  .menu-main .menu-site {
-  max-height: calc(100vh - 25px);
-  }
-
   .home-container.close {
     padding-left: 0;
   }
 
   .main-content {
-    padding: 1.25rem 0.5rem;
     max-width: 100%;
+    padding: 1.25rem 0.5rem;
   }
 
-  /* Menu Hidden on Mobile by Default */
+  .store-nav-bubble {
+    top: 84%;
+  }
+
+  .menu-main:not(.open) {
+    pointer-events: none;
+  }
+
   .menu-main {
     width: 0;
     visibility: hidden;
     opacity: 0;
-    transition: width 0.3s ease, visibility 0.3s ease, opacity 0.3s ease;
     pointer-events: none;
+    transition:
+      width 0.3s ease,
+      visibility 0.3s ease,
+      opacity 0.3s ease;
   }
 
   .menu-main.open {
+    z-index: 1000;
     width: 250px;
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
-    z-index: 1000;
   }
 
-  /* Asegurar que el bottom-content es accesible */
-  .menu-main.open .bottom-content {
-    pointer-events: auto;
+  .menu-main .menu-site {
+    max-height: calc(100vh - 25px);
   }
 
-  /* Menu Header Mobile */
   .menu-main .text-header-menu {
     padding: 15px 0 15px 15px;
   }
 
   .menu-main .logo-box {
-    height: 48px;
     width: 48px;
+    height: 48px;
     font-size: 1.75rem;
   }
 
@@ -608,22 +585,21 @@
   }
 
   .menu-main .toggle-btn {
-    height: 30px;
-    width: 30px;
-    font-size: 22px;
     right: -10px;
+    width: 30px;
+    height: 30px;
+    font-size: 22px;
   }
 
-  /* Menu Navigation Mobile */
   .menu-main .nav-link {
     height: 58px;
-    padding-left: 15px;
     margin: 4px 10px;
+    padding-left: 15px;
   }
 
   .menu-main .nav-link i {
-    font-size: 28px;
     min-width: 44px;
+    font-size: 28px;
   }
 
   .menu-main .nav-text {
@@ -631,11 +607,10 @@
   }
 
   .menu-main .menu-section-title {
-    font-size: 0.95rem;
     margin-left: 15px;
+    font-size: 0.95rem;
   }
 
-  /* Toggle Button Mobile */
   .menu-main .mode-text {
     font-size: 14px;
   }
@@ -643,56 +618,15 @@
   .menu-main .sun-moon i {
     font-size: 22px;
   }
-
-  /* Menu Bottom Section */
-  .menu-main .menu-bottom {
-    padding-bottom: 15px;
-  }
-
-  .menu-main .profile-section,
-  .menu-main .mode-section {
-    padding: 12px 15px;
-    margin: 5px 0;
-  }
 }
 
 @media (max-width: 480px) {
-  .home-container {
-    padding-left: 0;
-  }
-
   .main-content {
     padding: 0.75rem 0.5rem;
-    padding-top: 5rem;
-    max-width: 100%;
-  }
-
-  
-  .menu-main {
-    width: 0;
-    visibility: hidden;
-    opacity: 0;
-    transition: width 0.3s ease, visibility 0.3s ease, opacity 0.3s ease;
-    pointer-events: none;
   }
 
   .menu-main.open {
     width: 220px;
-    visibility: visible;
-    opacity: 1;
-    z-index: 1000;
-    pointer-events: auto;
-  }
-
-  .menu-overlay.open {
-    display: block;
-    z-index: 999;
-    pointer-events: auto;
-  }
-
-  /* Asegurar que el bottom-content es accesible en móvil pequeño */
-  .menu-main.open .bottom-content {
-    pointer-events: auto;
   }
 
   .menu-main .text-header-menu {
@@ -700,8 +634,8 @@
   }
 
   .menu-main .logo-box {
-    height: 40px;
     width: 40px;
+    height: 40px;
     font-size: 1rem;
   }
 
@@ -715,21 +649,21 @@
   }
 
   .menu-main .toggle-btn {
-    height: 24px;
-    width: 24px;
-    font-size: 18px;
     right: -8px;
+    width: 24px;
+    height: 24px;
+    font-size: 18px;
   }
 
   .menu-main .nav-link {
     height: 48px;
-    padding-left: 12px;
     margin: 2px 0;
+    padding-left: 12px;
   }
 
   .menu-main .nav-link i {
-    font-size: 22px;
     min-width: 36px;
+    font-size: 22px;
   }
 
   .menu-main .nav-text {
@@ -737,8 +671,8 @@
   }
 
   .menu-main .menu-section-title {
-    font-size: 0.8rem;
     margin-left: 12px;
+    font-size: 0.8rem;
   }
 
   .menu-main .sun-moon i {
@@ -748,43 +682,17 @@
   .menu-main .mode-text {
     font-size: 13px;
   }
-
-  .menu-main .profile-section,
-  .menu-main .mode-section {
-    padding: 10px 12px;
-    margin: 3px 0;
-  }
 }
 
-/* 390x844px Mobile - iPhone 12 Pro */
 @media (max-width: 390px) and (min-height: 800px) {
-  .home-container {
-    padding-left: 0;
-  }
-
   .main-content {
-    padding: 0.75rem 0.4rem;
-    padding-top: 5rem;
     width: 100%;
-  }
-
-  .menu-main {
-    width: 0;
-    visibility: hidden;
-    opacity: 0;
-    transition: width 0.3s ease, visibility 0.3s ease, opacity 0.3s ease;
+    padding: 5rem 0.4rem 0.75rem;
   }
 
   .menu-main.open {
-    width: 200px;
-    visibility: visible;
-    opacity: 1;
     z-index: 2000;
-  }
-
-  .menu-overlay.open {
-    display: block;
-    z-index: 1500;
+    width: 200px;
   }
 
   .menu-main .text-header-menu {
@@ -792,14 +700,12 @@
   }
 
   .menu-main .logo-box {
-    height: 38px;
     width: 38px;
-    font-size: 1rem;
+    height: 38px;
   }
 
   .menu-main .name {
     font-size: 1.15rem;
-    white-space: nowrap;
   }
 
   .menu-main .profession {
@@ -807,21 +713,18 @@
   }
 
   .menu-main .toggle-btn {
-    height: 22px;
     width: 22px;
+    height: 22px;
     font-size: 17px;
-    right: -8px;
   }
 
   .menu-main .nav-link {
     height: 46px;
-    padding-left: 12px;
-    margin: 2px 0;
   }
 
   .menu-main .nav-link i {
-    font-size: 20px;
     min-width: 34px;
+    font-size: 20px;
   }
 
   .menu-main .nav-text {
@@ -830,7 +733,6 @@
 
   .menu-main .menu-section-title {
     font-size: 0.75rem;
-    margin-left: 12px;
   }
 
   .menu-main .sun-moon i {
@@ -840,19 +742,15 @@
   .menu-main .mode-text {
     font-size: 12px;
   }
+
+  .menu-overlay.open {
+    z-index: 1500;
+  }
 }
 
 @media (max-width: 360px) {
-  .home-container {
-    padding-left: 0;
-  }
-
   .main-content {
     padding: 0.5rem 0.4rem;
-  }
-
-  .menu-main {
-    width: 0;
   }
 
   .menu-main.open {
@@ -864,8 +762,8 @@
   }
 
   .menu-main .logo-box {
-    height: 30px;
     width: 30px;
+    height: 30px;
     font-size: 0.8rem;
   }
 
@@ -883,8 +781,8 @@
   }
 
   .menu-main .nav-link i {
-    font-size: 18px;
     min-width: 30px;
+    font-size: 18px;
   }
 
   .menu-main .nav-text {
@@ -892,8 +790,8 @@
   }
 
   .menu-main .menu-section-title {
-    font-size: 0.65rem;
     margin-left: 10px;
+    font-size: 0.65rem;
   }
 
   .menu-main .sun-moon i {
@@ -904,25 +802,3 @@
     font-size: 11px;
   }
 }
-
-@media (max-width: 800px) {
-  .header {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
-
-  .header h1 {
-    font-size: 2.5rem;
-  }
-
-  .main-content {
-    padding: 1.5rem 1rem;
-  }
-
-  .logo-title {
-    font-size: 2.5rem;
-  }
-}
-
-

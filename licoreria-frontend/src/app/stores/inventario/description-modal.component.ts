@@ -59,6 +59,19 @@ import { LotesModalComponent } from './lotes-modal.component';
     .stock-normal { background: #d1fae5; color: #047857; }.stock-low { background: #ffedd5; color: #c2410c; }.stock-out { background: #fecaca; color: #b91c1c; }
     .margin-section { margin-top: 1rem; }.info-box { padding: .85rem; border-radius: 10px; background: #eef2ff; }.info-box label { color: #64748b; font-size: .75rem; font-weight: 700; }.margin-display { margin-top: .25rem; }.margin-value { color: #4f46e5; font-size: 1.2rem; font-weight: 800; }
     .modal-footer { display: flex; justify-content: flex-end; padding: 1rem; border-top: 1px solid #e2e8f0; }.btn { padding: .65rem 1.1rem; border: 0; border-radius: 8px; cursor: pointer; font-weight: 700; }.btn-secondary { background: #475569; color: #fff; }
+    :host-context(.dark) .description-modal-overlay { background: rgba(0, 0, 0, .68); }
+    :host-context(.dark) .description-modal { background: #242424; color: #c9c9c9; }
+    :host-context(.dark) .modal-header { border-color: #363636; background: #3c3c3c; }
+    :host-context(.dark) .modal-title, :host-context(.dark) .icon-btn, :host-context(.dark) .modal-body, :host-context(.dark) .modal-description, :host-context(.dark) .modal-value { color: #c9c9c9; }
+    :host-context(.dark) .lotes-header { border-color: #363636; background: #3c3c3c; }
+    :host-context(.dark) .lotes-heading, :host-context(.dark) .modal-section h4, :host-context(.dark) .modal-label, :host-context(.dark) .info-box label { color: #a6a6a6; }
+    :host-context(.dark) .btn-create-lote { border-color: #4a4a60; background: #3c3c3c; color: #c4c4ff; }
+    :host-context(.dark) .btn-create-lote:hover { background: #484848; }
+    :host-context(.dark) .modal-info-item { border-color: #363636; background: #3c3c3c; }
+    :host-context(.dark) .info-box { background: rgba(116, 116, 230, .12); }
+    :host-context(.dark) .margin-value { color: #a5a5ff; }
+    :host-context(.dark) .modal-footer { border-color: #363636; }
+    :host-context(.dark) .btn-secondary { background: #3c3c3c; color: #c9c9c9; }
     @keyframes descriptionFadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes descriptionSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 480px) { .modal-header, .modal-body { padding: 1rem; }.modal-info-grid { grid-template-columns: 1fr; }.modal-footer { padding: .85rem 1rem 1rem; }.lotes-header { align-items: stretch; flex-direction: column; gap: .65rem; }.btn-create-lote { width: 100%; } }
   `]

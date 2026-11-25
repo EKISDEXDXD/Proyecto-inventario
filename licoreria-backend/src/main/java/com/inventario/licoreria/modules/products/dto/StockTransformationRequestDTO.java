@@ -16,6 +16,8 @@ import jakarta.validation.constraints.PositiveOrZero;
  */
 public class StockTransformationRequestDTO {
 
+    private String timeZone;
+
     @NotEmpty(message = "Debe indicar al menos un producto de origen")
     @Valid
     private List<SourceItemDTO> sources;
@@ -23,6 +25,14 @@ public class StockTransformationRequestDTO {
     @NotNull(message = "Debe indicar el producto destino")
     @Valid
     private TargetDTO target;
+
+    public String getTimeZone() {
+        return timeZone;
+    }
+
+    public void setTimeZone(String timeZone) {
+        this.timeZone = timeZone;
+    }
 
     public List<SourceItemDTO> getSources() {
         return sources;

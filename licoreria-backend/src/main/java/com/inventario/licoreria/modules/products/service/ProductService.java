@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.inventario.licoreria.modules.dashboard.service.DashboardSummaryService;
 import com.inventario.licoreria.modules.inventory.repository.TransactionRepository;
+import com.inventario.licoreria.modules.products.dto.ProductDetailsUpdateDTO;
 import com.inventario.licoreria.modules.products.dto.ProductDTO;
 import com.inventario.licoreria.modules.products.model.Product;
 import com.inventario.licoreria.modules.products.repository.ProductRepository;
@@ -100,6 +101,17 @@ public class ProductService {
         product.setStock(0);
         product.setInitialStock(0);
         return productRepository.save(product);
+    }
+
+    public Product updateDetails(@NonNull final Long id, final ProductDetailsUpdateDTO dto, @NonNull String username) {
+        validateUserOwnsProduct(id, username);
+        final Product product = findById(id);
+        product.setName(dto.getName().trim());
+        product.setDescription(dto.getDescription().trim());
+
+        final Product saved = productRepository.save(product);
+        dashboardSummaryService.markStoreDirty(saved.getStore().getId());
+        return saved;
     }
 
     public Product delete(@NonNull final Long id, String username) {

@@ -41,6 +41,7 @@ export class MainLayoutComponent implements HasUnsavedChanges, OnInit {
   }
 
   ngOnInit() {
+    this.isDarkMode = localStorage.getItem('darkMode') === 'true';
     this.menuService.closeMenu();
     this.updateStoreNavigation(this.router.url);
     this.router.events.subscribe(event => {
@@ -163,6 +164,7 @@ export class MainLayoutComponent implements HasUnsavedChanges, OnInit {
 
   toggleDarkMode() {
     this.isDarkMode = !this.isDarkMode;
+    localStorage.setItem('darkMode', String(this.isDarkMode));
   }
 
   goToHome() {

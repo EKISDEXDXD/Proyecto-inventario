@@ -1,6 +1,8 @@
 package com.inventario.licoreria.modules.inventory.service;
 
+import java.time.DateTimeException;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -255,6 +257,7 @@ public class TransactionService {
         if (sources == null || sources.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Debe indicar al menos un producto de origen");
         }
+        final LocalDateTime transformationDateTime = getTransformationDateTime(dto.getTimeZone());
 
         // 1) Salidas: documentan y descuentan stock de cada producto origen
         for (StockTransformationRequestDTO.SourceItemDTO source : sources) {
@@ -316,7 +319,7 @@ public class TransactionService {
                     salida.setReason("AJUSTE");
                     salida.setQuantity(allocation.getQuantity());
                     salida.setUserId(user.getId());
-                    salida.setDateTime(LocalDateTime.now());
+                    salida.setDateTime(transformationDateTime);
                     create(salida);
                 }
             } else {
@@ -331,7 +334,7 @@ public class TransactionService {
                 salida.setReason("AJUSTE");
                 salida.setQuantity(sourceQuantity);
                 salida.setUserId(user.getId());
-                salida.setDateTime(LocalDateTime.now());
+                salida.setDateTime(transformationDateTime);
                 create(salida);
             }
         }
@@ -384,10 +387,22 @@ public class TransactionService {
         entrada.setReason("AJUSTE");
         entrada.setQuantity(targetQuantity);
         entrada.setUserId(user.getId());
-        entrada.setDateTime(LocalDateTime.now());
+        entrada.setDateTime(transformationDateTime);
         create(entrada);
 
         // El producto destino queda activo para venta de inmediato
         return productService.setActiveForSale(targetProduct.getId(), true, username);
+    }
+
+    private LocalDateTime getTransformationDateTime(String timeZone) {
+        if (timeZone == null || timeZone.isBlank()) {
+            return LocalDateTime.now();
+        }
+
+        try {
+            return LocalDateTime.now(ZoneId.of(timeZone));
+        } catch (DateTimeException exception) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Zona horaria inválida", exception);
+        }
     }
 }

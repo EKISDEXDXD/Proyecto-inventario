@@ -1,6 +1,9 @@
 <main class="dashboard-page">
   <header class="dashboard-header" role="button" tabindex="0" (click)="goBack()" (keydown.enter)="goBack()" (keydown.space)="$event.preventDefault(); goBack()" aria-label="Volver a la página anterior">
-    <h1><i class="bx bx-bar-chart-alt-2"></i> Dashboard Info</h1>
+    <div class="dashboard-header-copy">
+      <h1><i class="bx bx-bar-chart-alt-2"></i> Dashboard Info</h1>
+      <p class="dashboard-subtitle">Revisa las ventas, costos y rendimiento de tu tienda en un solo lugar.</p>
+    </div>
   </header>
 
   <section class="dashboard-store-card">

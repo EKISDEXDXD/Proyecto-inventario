@@ -480,69 +480,380 @@
   .annual-day { min-height: 0; font-size: .56rem; }
 }
 
-:host-context(.dark) .agenda-page { --agenda-ink: #f8fafc; --agenda-muted: #94a3b8; --agenda-line: #334155; --agenda-paper: #0f0f1a; background: #0f0f1a; }
-:host-context(.dark) .agenda-heading { border-color: rgba(255, 255, 255, .18); background: linear-gradient(135deg, #5048bf 0%, #6847ad 100%); color: #fff; }
-:host-context(.dark) .agenda-heading .eyebrow, :host-context(.dark) .agenda-heading .heading-copy p, :host-context(.dark) .agenda-heading .read-only-note { color: rgba(255, 255, 255, .86); }
-:host-context(.dark) .agenda-heading .back-button, :host-context(.dark) .agenda-heading .icon-button { border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .12); color: #fff; }
-:host-context(.dark) .agenda-workspace { background: #1e293b; }
-:host-context(.dark) .calendar-library { background: #1e293b; }
-:host-context(.dark) .calendar-type-row + .calendar-type-row { border-color: #334155; }
-:host-context(.dark) .calendar-list-item:hover { background: #172033; }
-:host-context(.dark) .calendar-list-item.selected { border-color: #6366f1; background: #312e81; }
-:host-context(.dark) .calendar-select { color: #e2e8f0; }
-:host-context(.dark) .calendar-select-icon { background: #334155; color: #cbd5e1; }
-:host-context(.dark) .calendar-select-icon.dated-icon { background: #172554; color: #bfdbfe; }
-:host-context(.dark) .calendar-list-item.selected .calendar-select-icon { background: #4338ca; color: #e0e7ff; }
-:host-context(.dark) .today-button, :host-context(.dark) .icon-button, :host-context(.dark) .date-number, :host-context(.dark) .month-cell, :host-context(.dark) .year-month, :host-context(.dark) .annual-entry { background-color: #1e293b; color: #e2e8f0; }
-:host-context(.dark) .workspace-toolbar .icon-button, :host-context(.dark) .dialog-heading .icon-button { border-color: #475569; background: #1e293b; color: #e2e8f0; }
-:host-context(.dark) .calendar-list-actions .icon-button { border-color: #64748b; background: #334155; color: #f1f5f9; }
-:host-context(.dark) .calendar-list-actions .icon-button:hover { border-color: #94a3b8; background: #475569; color: #fff; }
-:host-context(.dark) .calendar-list-actions .icon-button.danger-icon:hover { border-color: #f87171; background: #451a1a; color: #fecaca; }
-:host-context(.dark) .pillar-count { background: #312e81; color: #e0e7ff; }
-:host-context(.dark) .day-column, :host-context(.dark) .month-cell.outside-month { background: #172033; }
-:host-context(.dark) .month-weekday { background: #1e293b; color: #cbd5e1; }
-:host-context(.dark) .month-cell.is-today { background: #1f3a2b; }
-:host-context(.dark) .month-cell:hover { background: #293342; }
-:host-context(.dark) .date-number:hover { background: #28543a; color: #fff; }
-:host-context(.dark) .day-add { border-color: #4338ca; background: #312e81; color: #e0e7ff; }
-:host-context(.dark) .annual-summary > div { background: #172033; }
-:host-context(.dark) .annual-summary > .annual-summary-card:first-child { background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%); }
-:host-context(.dark) .annual-summary > .annual-summary-card:nth-child(2) { background: linear-gradient(135deg, #ed7a32 0%, #e97783 100%); }
-:host-context(.dark) .annual-summary > .annual-summary-card:nth-child(3) { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
-:host-context(.dark) .annual-summary > .annual-summary-card:focus-visible { outline-color: rgba(226, 232, 240, .7); }
-:host-context(.dark) .year-month { border-color: #475569; background: #1e293b; }
-:host-context(.dark) .year-month.selected { border-color: #94a3b8; background: #273244; }
-:host-context(.dark) .year-month-heading small, :host-context(.dark) .annual-month-weekdays { background: #334155; color: #cbd5e1; }
-:host-context(.dark) .annual-day:hover { background: #475569; color: #fff; }
-:host-context(.dark) .annual-day.is-today { border-radius: 50%; background: #59b77c; color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
-:host-context(.dark) .annual-day.is-today:hover { background: #438d5e; color: #fff; }
-:host-context(.dark) .annual-day.has-entry:not(.is-today) { background: #334155; color: #f8fafc; box-shadow: inset 0 0 0 1px #64748b; }
-:host-context(.dark) .annual-day.has-entry:not(.is-today):hover { background: #475569; color: #fff; }
-:host-context(.dark) .annual-day.has-entry:not(.is-today)::after { background: #e2e8f0; }
-:host-context(.dark) .annual-summary strong, :host-context(.dark) .no-board-state h2, :host-context(.dark) .detail-heading h2 { color: #f8fafc; }
-:host-context(.dark) .agenda-dialog { border-color: #4338ca; background: #1e293b; color: #e2e8f0; }
-:host-context(.dark) .end-date-dialog .dialog-heading { border-color: #475569; background: #1e293b; }
-:host-context(.dark) .end-date-dialog .dialog-title-icon { border-color: #4f46e5; background: #312e81; color: #ddd6fe; }
-:host-context(.dark) .end-date-dialog .dialog-heading h2 { color: #f8fafc; }
-:host-context(.dark) .end-date-form .dialog-actions .primary-button { border-color: transparent; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: #fff; }
-:host-context(.dark) .end-date-form .dialog-actions .secondary-button { border-color: #475569; background: #334155; color: #e2e8f0; }
-:host-context(.dark) .end-date-form .dialog-actions .remove-end-date-button { border-color: #7f3b3b; color: #fecaca; }
-:host-context(.dark) .end-date-form input[type='date']:focus-visible { border-color: #94a3b8; box-shadow: none; }
-:host-context(.dark) .dialog-heading { border-color: #334155; background: linear-gradient(110deg, #312e81, #1e293b); }
-:host-context(.dark) .dialog-title-icon { border-color: #4f46e5; background: #1e293b; color: #c7d2fe; }
-:host-context(.dark) .dialog-heading h2 { color: #f8fafc; }
-:host-context(.dark) .static-note, :host-context(.dark) .recurring-toggle, :host-context(.dark) .recurring-notice, :host-context(.dark) .all-day-toggle { border-color: #475569; background: #273244; color: #e2e8f0 !important; }
-:host-context(.dark) .selected-date-notice { border-color: #475569; background: #273244; color: #e2e8f0; }
-:host-context(.dark) .selected-date-notice small { color: #cbd5e1; }
-:host-context(.dark) .end-date-button { border-color: #575083; background: #29263d; color: #d9d3ff; }
-:host-context(.dark) .end-date-value { color: #cbd5e1; }
-:host-context(.dark) .selected-date-edit-button { border-color: #575083; background: #29263d; color: #d9d3ff; }
-:host-context(.dark) .selected-date-copy input { border-color: #575083; background: #0f172a; color: #f8fafc; }
-:host-context(.dark) .dated-note, :host-context(.dark) .calendar-entry-notice { background: #29263d; color: #d9d3ff; }
-:host-context(.dark) .week-picker-label { color: #e2e8f0; }
-:host-context(.dark) .week-change-button { border-color: #575083; background: #29263d; color: #d9d3ff; }
-:host-context(.dark) .dialog-form input:not([type='checkbox']):not([type='color']), :host-context(.dark) .dialog-form select, :host-context(.dark) .dialog-form textarea { border-color: #475569; background: #0f172a; color: #f8fafc; }
-:host-context(.dark) .dialog-actions { border-color: #334155; background: #1e293b; }
+:host-context(.dark) .agenda-page {
+  --agenda-primary: var(--dark-accent);
+  --agenda-primary-hover: #8585ef;
+  --agenda-ink: var(--dark-text-primary);
+  --agenda-muted: var(--dark-text-secondary);
+  --agenda-line: var(--dark-border);
+  --agenda-paper: var(--dark-background);
+  --modal-ink: var(--dark-text-primary);
+  --modal-slate: var(--dark-text-secondary);
+  --modal-border: var(--dark-border);
+  background: var(--dark-background);
+}
+
+:host-context(.dark) .agenda-heading {
+  border-color: var(--dark-border);
+  border-left: 3px solid var(--dark-accent);
+  background: var(--dark-surface);
+  color: var(--dark-text-primary);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .25);
+}
+
+:host-context(.dark) .agenda-heading .eyebrow,
+:host-context(.dark) .agenda-heading .heading-copy p,
+:host-context(.dark) .agenda-heading .read-only-note {
+  color: var(--dark-text-secondary);
+}
+
+:host-context(.dark) .agenda-heading .back-button,
+:host-context(.dark) .agenda-heading .icon-button {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .agenda-heading .back-button:hover,
+:host-context(.dark) .agenda-heading .icon-button:hover {
+  border-color: var(--dark-accent);
+  background: #48486f;
+  color: #fff;
+}
+
+:host-context(.dark) .static-period-label {
+  border-color: var(--dark-border);
+  background: rgba(116, 116, 230, .16);
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .static-period-label i {
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .pillar-tabs {
+  border-bottom-color: var(--dark-border);
+}
+
+:host-context(.dark) .pillar-tab {
+  color: var(--dark-text-secondary);
+}
+
+:host-context(.dark) .pillar-tab:hover {
+  background: rgba(255, 255, 255, .04);
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .pillar-tab.active {
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .pillar-icon,
+:host-context(.dark) .pillar-tab:nth-child(2) .pillar-icon,
+:host-context(.dark) .pillar-tab:nth-child(3) .pillar-icon {
+  background: var(--dark-surface-raised);
+}
+
+:host-context(.dark) .pillar-count {
+  background: var(--dark-surface-raised);
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .calendar-library,
+:host-context(.dark) .agenda-workspace,
+:host-context(.dark) .day-column,
+:host-context(.dark) .month-grid,
+:host-context(.dark) .month-cell,
+:host-context(.dark) .year-month,
+:host-context(.dark) .annual-entry {
+  background: var(--dark-surface);
+}
+
+:host-context(.dark) .calendar-type-row + .calendar-type-row {
+  border-color: var(--dark-border);
+}
+
+:host-context(.dark) .calendar-list-item:hover,
+:host-context(.dark) .month-cell:hover,
+:host-context(.dark) .annual-entry:hover {
+  background: var(--dark-surface-raised);
+}
+
+:host-context(.dark) .calendar-list-item.selected {
+  border-color: var(--dark-accent);
+  background: rgba(116, 116, 230, .14);
+}
+
+:host-context(.dark) .calendar-select {
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .calendar-select-icon,
+:host-context(.dark) .calendar-select-icon.dated-icon,
+:host-context(.dark) .calendar-list-item.selected .calendar-select-icon {
+  background: var(--dark-surface-raised);
+}
+
+:host-context(.dark) .calendar-list-item.selected .calendar-select-icon {
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .calendar-list-actions .icon-button,
+:host-context(.dark) .workspace-toolbar .icon-button,
+:host-context(.dark) .dialog-heading .icon-button,
+:host-context(.dark) .today-button,
+:host-context(.dark) .icon-button {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .calendar-list-actions .icon-button:hover,
+:host-context(.dark) .workspace-toolbar .icon-button:hover,
+:host-context(.dark) .dialog-heading .icon-button:hover,
+:host-context(.dark) .today-button:hover,
+:host-context(.dark) .icon-button:hover {
+  border-color: var(--dark-accent);
+  background: #48486f;
+  color: #fff;
+}
+
+:host-context(.dark) .calendar-list-actions .icon-button.danger-icon:hover {
+  border-color: #f87171;
+  background: #451a1a;
+  color: #fecaca;
+}
+
+:host-context(.dark) .day-column.is-today,
+:host-context(.dark) .month-cell.is-today {
+  background: #24352b;
+}
+
+:host-context(.dark) .day-heading,
+:host-context(.dark) .date-number,
+:host-context(.dark) .period-title,
+:host-context(.dark) .entry-meta,
+:host-context(.dark) .entry-delete,
+:host-context(.dark) .empty-day,
+:host-context(.dark) .empty-month,
+:host-context(.dark) .annual-hint,
+:host-context(.dark) .entry-date,
+:host-context(.dark) .entry-date small {
+  color: var(--dark-text-secondary);
+}
+
+:host-context(.dark) .agenda-entry,
+:host-context(.dark) .month-entry {
+  background: color-mix(in srgb, var(--entry-color) 20%, var(--dark-surface));
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .agenda-entry:hover,
+:host-context(.dark) .month-entry:hover {
+  background: color-mix(in srgb, var(--entry-color) 30%, var(--dark-surface));
+}
+
+:host-context(.dark) .entry-delete:hover {
+  background: var(--dark-surface-raised);
+  color: #f87171;
+}
+
+:host-context(.dark) .month-cell.outside-month {
+  background: #202020;
+}
+
+:host-context(.dark) .month-weekday,
+:host-context(.dark) .year-month-heading small,
+:host-context(.dark) .annual-month-weekdays,
+:host-context(.dark) .summary-result-count {
+  background: var(--dark-surface-raised);
+  color: var(--dark-text-secondary);
+}
+
+:host-context(.dark) .date-number:hover,
+:host-context(.dark) .annual-day:hover {
+  background: #48486f;
+  color: #fff;
+}
+
+:host-context(.dark) .day-add {
+  border-color: var(--dark-border);
+  background: rgba(116, 116, 230, .16);
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .day-add:hover {
+  border-color: var(--dark-accent);
+  background: rgba(116, 116, 230, .26);
+}
+
+:host-context(.dark) .annual-summary > .annual-summary-card {
+  background: var(--dark-surface-raised);
+}
+
+:host-context(.dark) .annual-summary > .annual-summary-card:first-child {
+  background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%);
+}
+
+:host-context(.dark) .annual-summary > .annual-summary-card:nth-child(2) {
+  background: linear-gradient(135deg, #ed7a32 0%, #e97783 100%);
+}
+
+:host-context(.dark) .annual-summary > .annual-summary-card:nth-child(3) {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+:host-context(.dark) .annual-summary > .annual-summary-card:focus-visible {
+  outline-color: rgba(201, 201, 201, .7);
+}
+
+:host-context(.dark) .year-month {
+  border-color: var(--dark-border);
+}
+
+:host-context(.dark) .year-month.selected,
+:host-context(.dark) .annual-day.has-entry:not(.is-today) {
+  border-color: var(--dark-accent);
+  background: rgba(116, 116, 230, .14);
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .annual-day.has-entry:not(.is-today)::after {
+  background: var(--dark-accent);
+}
+
+:host-context(.dark) .annual-day.is-today,
+:host-context(.dark) .annual-day.is-today:hover {
+  background: var(--agenda-green);
+  color: #fff;
+}
+
+:host-context(.dark) .annual-summary strong,
+:host-context(.dark) .no-board-state h2,
+:host-context(.dark) .detail-heading h2 {
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .entry-detail-item {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+}
+
+:host-context(.dark) .status-label {
+  background: #493622;
+  color: #f0c594;
+}
+
+:host-context(.dark) .status-label.complete {
+  background: #294435;
+  color: #a8d7b6;
+}
+
+:host-context(.dark) .success-message {
+  background: #20392a;
+  color: #a8d7b6;
+}
+
+:host-context(.dark) .error-message {
+  background: #402727;
+  color: #ffc4c4;
+}
+
+:host-context(.dark) .agenda-dialog {
+  border-color: var(--dark-border);
+  background: var(--dark-surface);
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .end-date-dialog .dialog-heading,
+:host-context(.dark) .dialog-heading {
+  border-color: var(--dark-border);
+  background: var(--dark-surface);
+}
+
+:host-context(.dark) .end-date-dialog .dialog-title-icon,
+:host-context(.dark) .dialog-title-icon {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .end-date-dialog .dialog-heading h2,
+:host-context(.dark) .dialog-heading h2,
+:host-context(.dark) .entry-details-title-row h3 {
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .end-date-form .dialog-actions .primary-button {
+  border-color: transparent;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+}
+
+:host-context(.dark) .end-date-form .dialog-actions .secondary-button,
+:host-context(.dark) .dialog-actions .secondary-button {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .end-date-form .dialog-actions .remove-end-date-button {
+  border-color: #7f3b3b;
+  color: #fecaca;
+}
+
+:host-context(.dark) .end-date-form input[type='date']:focus-visible {
+  border-color: var(--dark-accent);
+}
+
+:host-context(.dark) .static-note,
+:host-context(.dark) .recurring-toggle,
+:host-context(.dark) .recurring-notice,
+:host-context(.dark) .all-day-toggle,
+:host-context(.dark) .selected-date-notice {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+  color: var(--dark-text-primary) !important;
+}
+
+:host-context(.dark) .selected-date-notice small,
+:host-context(.dark) .end-date-value {
+  color: var(--dark-text-secondary);
+}
+
+:host-context(.dark) .end-date-button,
+:host-context(.dark) .selected-date-edit-button,
+:host-context(.dark) .week-change-button {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+  color: var(--dark-accent);
+}
+
+:host-context(.dark) .selected-date-copy input,
+:host-context(.dark) .dialog-form input:not([type='checkbox']):not([type='color']),
+:host-context(.dark) .dialog-form select,
+:host-context(.dark) .dialog-form textarea {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-raised);
+  color: var(--dark-text-primary);
+}
+
+:host-context(.dark) .dialog-form input:not([type='checkbox']):not([type='color']):hover,
+:host-context(.dark) .dialog-form select:hover,
+:host-context(.dark) .dialog-form textarea:hover {
+  border-color: var(--dark-accent);
+  background: var(--dark-surface-raised);
+}
+
+:host-context(.dark) .dialog-actions {
+  border-color: var(--dark-border);
+  background: var(--dark-surface);
+}
+
+:host-context(.dark) .loader {
+  border-color: var(--dark-surface-raised);
+  border-top-color: var(--dark-accent);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
