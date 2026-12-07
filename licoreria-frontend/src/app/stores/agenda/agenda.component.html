@@ -213,7 +213,7 @@
       <form *ngIf="dialog === 'entry'" class="dialog-form entry-dialog-form" (ngSubmit)="saveEntry()">
         <label>Título<input #entryTitle name="title" [(ngModel)]="entryForm.title" required maxlength="120" placeholder="Ej. Recibir pedido de bebidas"></label>
         <div class="form-row">
-          <label *ngIf="activePillar !== 'WEEKLY'">Tipo<select name="category" [(ngModel)]="entryForm.category"><option *ngFor="let category of categories" [value]="category.value">{{ category.label }}</option></select></label>
+          <label *ngIf="activePillar !== 'WEEKLY'">Tipo<select name="category" [(ngModel)]="entryForm.category" (ngModelChange)="onEntryCategoryChange($event)"><option *ngFor="let category of categories" [value]="category.value">{{ category.label }}</option></select></label>
           <label [class.full-row]="activePillar === 'WEEKLY'">Responsable<input name="responsible" [(ngModel)]="entryForm.responsible" maxlength="100" placeholder="Nombre de la persona"></label>
         </div>
         <div *ngIf="entryDateSelected" class="selected-date-notice">

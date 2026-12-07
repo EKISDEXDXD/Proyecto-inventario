@@ -145,7 +145,7 @@
                 placeholder="Buscar producto..."
                 autocomplete="off"
                 (input)="onProductSearch()"
-                (focus)="openProductDropdown()"
+                (focus)="onProductSearchFocus($event)"
                 (keydown)="onProductSearchKeydown($event)"
                 required>
               <button
@@ -294,7 +294,7 @@
         </div>
       </div>
       <div class="selected-payment-method-panel" *ngIf="selectedPaymentMethod">
-        <label>Método de pago seleccionado</label>
+        <label></label>
         <div
           class="selected-payment-method"
           [style.--payment-color]="selectedPaymentMethod.color || '#6366F1'"
@@ -708,60 +708,75 @@
   </div>
 
   <div class="stats-grid cash-control-summary-grid">
-    <div class="stat-card">
-      <div class="stat-icon"><i class="bx bx-store"></i></div>
-      <div class="stat-content">
-        <h3>{{ cashControlSummary.storeMoney || 0 | currencyFormat }}</h3>
-        <p>Dinero de la tienda</p>
+    <div class="cash-control-summary-group">
+      <h2 class="cash-control-summary-group-title">Dinero y ganancias</h2>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="bx bx-store"></i></div>
+        <div class="stat-content">
+          <h3>{{ cashControlSummary.storeMoney || 0 | currencyFormat }}</h3>
+          <p>Dinero de la tienda</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon warning"><i class="bx bx-trending-up"></i></div>
+        <div class="stat-content">
+          <h3>{{ cashControlSummary.grossProfitMoney || 0 | currencyFormat }}</h3>
+          <p>Ganancia bruta</p>
+        </div>
       </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-icon warning"><i class="bx bx-trending-up"></i></div>
-      <div class="stat-content">
-        <h3>{{ cashControlSummary.grossProfitMoney || 0 | currencyFormat }}</h3>
-        <p>Ganancia bruta</p>
+
+    <div class="cash-control-summary-group">
+      <h2 class="cash-control-summary-group-title">Saldos disponibles</h2>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="bx bx-store"></i></div>
+        <div class="stat-content">
+          <h3>{{ storeMoneyAvailable | currencyFormat }}</h3>
+          <p>Saldo de la tienda</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success"><i class="bx bx-wallet-alt"></i></div>
+        <div class="stat-content">
+          <h3>{{ availableProfitBalance | currencyFormat }}</h3>
+          <p>Saldo disponible</p>
+        </div>
       </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-icon success"><i class="bx bx-coin-stack"></i></div>
-      <div class="stat-content">
-        <h3>{{ cashControlSummary.moneyPhysical || 0 | currencyFormat }}</h3>
-        <p>Dinero físico</p>
+
+    <div class="cash-control-summary-group">
+      <h2 class="cash-control-summary-group-title">Gastos del período</h2>
+      <div class="stat-card danger-card">
+        <div class="stat-icon danger"><i class="bx bx-store-alt"></i></div>
+        <div class="stat-content">
+          <h3>{{ storeExpensesForPeriod | currencyFormat }}</h3>
+          <p>Gastos de la tienda</p>
+        </div>
+      </div>
+      <div class="stat-card danger-card">
+        <div class="stat-icon danger"><i class="bx bx-trending-down"></i></div>
+        <div class="stat-content">
+          <h3>{{ grossProfitExpensesForPeriod | currencyFormat }}</h3>
+          <p>Gastos de ganancia</p>
+        </div>
       </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-icon"><i class="bx bx-money"></i></div>
-      <div class="stat-content">
-        <h3>{{ cashControlSummary.moneyReal || 0 | currencyFormat }}</h3>
-        <p>Dinero digital</p>
+
+    <div class="cash-control-summary-group">
+      <h2 class="cash-control-summary-group-title">Distribución del dinero</h2>
+      <div class="stat-card">
+        <div class="stat-icon success"><i class="bx bx-coin-stack"></i></div>
+        <div class="stat-content">
+          <h3>{{ cashControlSummary.moneyPhysical || 0 | currencyFormat }}</h3>
+          <p>Dinero físico</p>
+        </div>
       </div>
-    </div>
-    <div class="stat-card danger-card">
-      <div class="stat-icon danger"><i class="bx bx-store-alt"></i></div>
-      <div class="stat-content">
-        <h3>{{ storeExpensesForPeriod | currencyFormat }}</h3>
-        <p>Gastos de la tienda</p>
-      </div>
-    </div>
-    <div class="stat-card danger-card">
-      <div class="stat-icon danger"><i class="bx bx-trending-down"></i></div>
-      <div class="stat-content">
-        <h3>{{ grossProfitExpensesForPeriod | currencyFormat }}</h3>
-        <p>Gastos de ganancia</p>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon"><i class="bx bx-store"></i></div>
-      <div class="stat-content">
-        <h3>{{ storeMoneyAvailable | currencyFormat }}</h3>
-        <p>Saldo de la tienda</p>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon success"><i class="bx bx-wallet-alt"></i></div>
-      <div class="stat-content">
-        <h3>{{ availableProfitBalance | currencyFormat }}</h3>
-        <p>Saldo disponible</p>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="bx bx-money"></i></div>
+        <div class="stat-content">
+          <h3>{{ cashControlSummary.moneyReal || 0 | currencyFormat }}</h3>
+          <p>Dinero digital</p>
+        </div>
       </div>
     </div>
   </div>

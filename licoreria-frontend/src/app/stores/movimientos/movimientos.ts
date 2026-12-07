@@ -391,6 +391,19 @@ export class MovimientosComponent implements OnInit, OnDestroy {
     this.openProductDropdown();
   }
 
+  onProductSearchFocus(event: FocusEvent): void {
+    this.openProductDropdown();
+
+    if (window.innerWidth > 768 || !(event.currentTarget instanceof HTMLElement)) {
+      return;
+    }
+
+    const searchInput = event.currentTarget;
+    window.setTimeout(() => {
+      searchInput.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+  }
+
   // Quita tildes/mayúsculas para que la búsqueda ignore acentos ("cerveza" === "cervéza")
   private normalizeSearchText(text: string): string {
     return (text || '')
@@ -467,7 +480,7 @@ export class MovimientosComponent implements OnInit, OnDestroy {
 
   openProductDropdown() {
     this.productSearchTerm = this.productSearchTerm || '';
-    this.filteredProductsForAutocomplete = [...this.displayProducts];
+    this.filteredProductsForAutocomplete = this.computeAutocompleteMatches(this.productSearchTerm);
     this.showProductDropdown = true;
     this.cdr.detectChanges();
   }

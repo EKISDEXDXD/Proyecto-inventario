@@ -271,7 +271,25 @@ export class AgendaComponent implements OnInit {
   }
 
   get annualEntries(): AgendaEntry[] {
-    return this.entries
+    const annualBoard = this.activeBoard?.pillar === 'ANNUAL' ? this.activeBoard : undefined;
+    const annualBoardEntries = annualBoard
+      ? annualBoard.entries || []
+      : [];
+    const defaultEventEntries = annualBoard?.defaultBoard
+      ? this.boards
+        .filter(board => board.pillar === 'EVENTS' && board.defaultBoard)
+        .flatMap(board => board.entries || [])
+      : [];
+    const uniqueEntries = new Map<string, AgendaEntry>();
+
+    [...annualBoardEntries, ...defaultEventEntries].forEach(entry => {
+      const key = entry.id !== undefined
+        ? `id:${entry.id}`
+        : `${entry.boardId}:${entry.startDateTime}:${entry.title}`;
+      uniqueEntries.set(key, entry);
+    });
+
+    return [...uniqueEntries.values()]
       .filter(entry => new Date(entry.startDateTime).getFullYear() === this.currentDate.getFullYear())
       .sort((left, right) => left.startDateTime.localeCompare(right.startDateTime));
   }
@@ -475,6 +493,14 @@ export class AgendaComponent implements OnInit {
     }
   }
 
+  onEntryCategoryChange(category: string): void {
+    if (category !== 'SHIFT') return;
+
+    this.entryForm.title = 'Turno de personal';
+    this.entryForm.description = 'Turnos de trabajo';
+    this.entryForm.status = 'DONE';
+  }
+
   saveEntry(): void {
     if (!this.isOwner || this.saving || !this.activeBoard) return;
     this.saving = true;
@@ -565,7 +591,8 @@ export class AgendaComponent implements OnInit {
   }
 
   entriesForDay(date: Date): AgendaEntry[] {
-    return this.entries.filter(entry => {
+    const entries = this.activePillar === 'ANNUAL' ? this.annualEntries : this.entries;
+    return entries.filter(entry => {
       if (this.isStaticWeekly) {
         return new Date(entry.startDateTime).getDay() === date.getDay();
       }
@@ -574,7 +601,8 @@ export class AgendaComponent implements OnInit {
   }
 
   entriesForMonth(month: number): AgendaEntry[] {
-    return this.entries.filter(entry => {
+    const entries = this.activePillar === 'ANNUAL' ? this.annualEntries : this.entries;
+    return entries.filter(entry => {
       const date = new Date(entry.startDateTime);
       return date.getFullYear() === this.currentDate.getFullYear() && date.getMonth() === month;
     });

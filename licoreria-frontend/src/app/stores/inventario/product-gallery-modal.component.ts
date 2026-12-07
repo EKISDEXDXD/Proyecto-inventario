@@ -307,6 +307,11 @@ export class ProductGalleryModalComponent implements OnInit, OnChanges, OnDestro
     return isActive && !isDeleted;
   }
 
+  isProductAlertActive(product: any): boolean {
+    const isEnabled = product?.alert?.isEnabled;
+    return isEnabled === true || isEnabled === 'true' || isEnabled === 1;
+  }
+
   private isVisibleLote(lote: any): boolean {
     if (!lote || !lote.id) {
       return false;

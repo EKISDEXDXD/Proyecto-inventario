@@ -266,7 +266,17 @@
 
               <!-- Product Info -->
               <div class="product-info">
-                <h4 class="product-name" [title]="product.name">{{ product.name }}</h4>
+                <div class="product-name-row">
+                  <h4 class="product-name" [title]="product.name">{{ product.name }}</h4>
+                  <span
+                    *ngIf="isProductAlertActive(product)"
+                    class="product-alert-indicator"
+                    role="img"
+                    aria-label="Alerta de stock activa"
+                    title="Alerta de stock activa">
+                    <i class="bx bx-bell" aria-hidden="true"></i>
+                  </span>
+                </div>
                 <p class="product-description">{{ product.description }}</p>
 
                 <div class="product-prices">

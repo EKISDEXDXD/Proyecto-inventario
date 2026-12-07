@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 
 import { MovimientosComponent as Movimientos } from './movimientos';
 
@@ -18,6 +19,42 @@ describe('Movimientos', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should scroll the product search to the top on mobile focus', () => {
+    const originalWidth = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+    vi.useFakeTimers();
+
+    const input = document.createElement('input');
+    input.scrollIntoView = vi.fn();
+    const focusEvent = new FocusEvent('focus');
+    Object.defineProperty(focusEvent, 'currentTarget', { value: input });
+
+    component.onProductSearchFocus(focusEvent);
+    vi.advanceTimersByTime(250);
+
+    expect(component.showProductDropdown).toBe(true);
+    expect(input.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+
+    vi.useRealTimers();
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
+  });
+
+  it('should restore search results when reopening the product dropdown with an existing query', () => {
+    component['displayProducts'] = [
+      { id: 1, name: 'Media de ron', description: '' },
+      { id: 2, name: 'Cerveza', description: '' }
+    ];
+    component['buildProductSearchIndex']();
+    component.productSearchTerm = 'media';
+
+    component.closeProductDropdown();
+    component.openProductDropdown();
+
+    expect(component.productSearchTerm).toBe('media');
+    expect(component.filteredProductsForAutocomplete.map(product => product.name)).toEqual(['Media de ron']);
+    expect(component.showProductDropdown).toBe(true);
   });
 
   it('should restore the last used active payment method for the current user and store', () => {
