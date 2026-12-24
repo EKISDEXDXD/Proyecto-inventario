@@ -10,6 +10,7 @@ import java.util.stream.IntStream;
 
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -177,16 +178,16 @@ class SalesReportServiceTest {
             Sheet cashFlowSheet = workbook.getSheet("Flujo Caja Diario");
             assertNotNull(cashFlowSheet);
 
-            Row headerRow = cashFlowSheet.getRow(2);
+            Row headerRow = cashFlowSheet.getRow(3);
             assertNotNull(headerRow);
             assertEquals("Día", headerRow.getCell(0).getStringCellValue());
-            assertEquals("Cant. Salidas", headerRow.getCell(1).getStringCellValue());
-            assertEquals("Cant. Entradas", headerRow.getCell(2).getStringCellValue());
-            assertEquals("Ventas", headerRow.getCell(3).getStringCellValue());
-            assertEquals("Gasto Entradas", headerRow.getCell(4).getStringCellValue());
-            assertEquals("Ganancia Neta", headerRow.getCell(5).getStringCellValue());
+            assertEquals("Mov. de venta", headerRow.getCell(1).getStringCellValue());
+            assertEquals("Mov. de entrada", headerRow.getCell(2).getStringCellValue());
+            assertEquals("Ventas ($)", headerRow.getCell(3).getStringCellValue());
+            assertEquals("Compras / entradas ($)", headerRow.getCell(4).getStringCellValue());
+            assertEquals("Ganancia bruta ($)", headerRow.getCell(5).getStringCellValue());
 
-            Row dataRow = cashFlowSheet.getRow(3);
+            Row dataRow = cashFlowSheet.getRow(4);
             assertNotNull(dataRow);
             assertEquals(LocalDate.of(2024, 1, 15), dataRow.getCell(0).getLocalDateTimeCellValue().toLocalDate());
             assertEquals(1.0, dataRow.getCell(1).getNumericCellValue());
@@ -194,6 +195,99 @@ class SalesReportServiceTest {
             assertEquals(200.0, dataRow.getCell(3).getNumericCellValue());
             assertEquals(60.0, dataRow.getCell(4).getNumericCellValue());
             assertEquals(80.0, dataRow.getCell(5).getNumericCellValue());
+        }
+    }
+
+    @Test
+    void generateSalesReport_dailyCashFlowGroupsByMonthAndHighlightsMonthlySalesPeak() throws IOException {
+        Store store = new Store();
+        store.setId(1L);
+
+        Product product = new Product();
+        product.setId(10L);
+        product.setName("Producto prueba");
+        product.setPrice(new BigDecimal("100"));
+        product.setCost(new BigDecimal("60"));
+        product.setIsActive(true);
+        product.setStock(10);
+        product.setStore(store);
+
+        Transaction januarySale = new Transaction();
+        januarySale.setId(1L);
+        januarySale.setProduct(product);
+        januarySale.setProductId(10L);
+        januarySale.setType("SALIDA");
+        januarySale.setQuantity(2);
+        januarySale.setDateTime(LocalDateTime.of(2024, 1, 15, 10, 0));
+
+        Transaction januaryPeakSale = new Transaction();
+        januaryPeakSale.setId(2L);
+        januaryPeakSale.setProduct(product);
+        januaryPeakSale.setProductId(10L);
+        januaryPeakSale.setType("SALIDA");
+        januaryPeakSale.setQuantity(3);
+        januaryPeakSale.setDateTime(LocalDateTime.of(2024, 1, 20, 10, 0));
+
+        Transaction februaryPeakSale = new Transaction();
+        februaryPeakSale.setId(3L);
+        februaryPeakSale.setProduct(product);
+        februaryPeakSale.setProductId(10L);
+        februaryPeakSale.setType("SALIDA");
+        februaryPeakSale.setQuantity(1);
+        februaryPeakSale.setDateTime(LocalDateTime.of(2024, 2, 5, 10, 0));
+
+        when(transactionService.findAll()).thenReturn(List.of(januarySale, januaryPeakSale, februaryPeakSale));
+
+        byte[] excelBytes = salesReportService.generateSalesReport(
+            1L, LocalDate.of(2024, 1, 1), LocalDate.of(2024, 2, 29), "COMPLETE");
+
+        try (Workbook workbook = new XSSFWorkbook(new ByteArrayInputStream(excelBytes))) {
+            Sheet cashFlowSheet = workbook.getSheet("Flujo Caja Diario");
+            assertNotNull(cashFlowSheet);
+
+            Row januaryPeakRow = null;
+            Row januaryOtherRow = null;
+            Row februaryPeakRow = null;
+            Row januaryTotalRow = null;
+            boolean januarySectionFound = false;
+            boolean februarySectionFound = false;
+            for (int i = 0; i <= cashFlowSheet.getLastRowNum(); i++) {
+                Row row = cashFlowSheet.getRow(i);
+                if (row == null || row.getCell(0) == null) {
+                    continue;
+                }
+                if (row.getCell(0).getCellType() == CellType.STRING) {
+                    String label = row.getCell(0).getStringCellValue();
+                    januarySectionFound |= "ENERO 2024".equals(label);
+                    februarySectionFound |= "FEBRERO 2024".equals(label);
+                    if ("TOTAL DEL MES".equals(label) && januaryTotalRow == null) {
+                        januaryTotalRow = row;
+                    }
+                } else if (row.getCell(0).getCellType() == CellType.NUMERIC) {
+                    LocalDate date = row.getCell(0).getLocalDateTimeCellValue().toLocalDate();
+                    if (LocalDate.of(2024, 1, 15).equals(date)) {
+                        januaryOtherRow = row;
+                    } else if (LocalDate.of(2024, 1, 20).equals(date)) {
+                        januaryPeakRow = row;
+                    } else if (LocalDate.of(2024, 2, 5).equals(date)) {
+                        februaryPeakRow = row;
+                    }
+                }
+            }
+
+            assertTrue(januarySectionFound);
+            assertTrue(februarySectionFound);
+            assertNotNull(januaryPeakRow);
+            assertNotNull(januaryOtherRow);
+            assertNotNull(februaryPeakRow);
+            assertNotNull(januaryTotalRow);
+            assertEquals(IndexedColors.LIGHT_YELLOW.getIndex(),
+                januaryPeakRow.getCell(3).getCellStyle().getFillForegroundColor());
+            assertEquals(IndexedColors.LIGHT_YELLOW.getIndex(),
+                februaryPeakRow.getCell(3).getCellStyle().getFillForegroundColor());
+            assertFalse(IndexedColors.LIGHT_YELLOW.getIndex()
+                == januaryOtherRow.getCell(3).getCellStyle().getFillForegroundColor());
+            assertEquals(500.0, januaryTotalRow.getCell(3).getNumericCellValue());
         }
     }
 

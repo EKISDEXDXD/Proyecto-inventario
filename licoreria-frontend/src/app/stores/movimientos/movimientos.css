@@ -3174,8 +3174,19 @@
   font-size: 0.95rem;
   line-height: 1.6;
   max-height: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+.report-description::-webkit-scrollbar {
+  width: 4px;
+}
+
+.report-description::-webkit-scrollbar-thumb {
+  background-color: var(--text-muted);
+  border-radius: 4px;
 }
 
 .report-color-group {

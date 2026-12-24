@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
@@ -17,8 +18,10 @@ import java.util.stream.Collectors;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.Font;
 import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
@@ -851,40 +854,56 @@ public class SalesReportService {
         
         CellStyle titleStyle = createTitleStyle(workbook);
         CellStyle headerStyle = createHeaderStyle(workbook);
+        CellStyle subtitleStyle = createSubtitleStyle(workbook);
         CellStyle currencyStyle = createCurrencyStyle(workbook);
         CellStyle numberStyle = createNumberStyle(workbook);
         CellStyle dateStyle = createDateStyle(workbook);
+        CellStyle monthSectionStyle = createMonthSectionStyle(workbook);
+        CellStyle[] peakStyles = {
+            createSalesPeakStyle(workbook, dateStyle),
+            createSalesPeakStyle(workbook, numberStyle),
+            createSalesPeakStyle(workbook, numberStyle),
+            createSalesPeakStyle(workbook, currencyStyle),
+            createSalesPeakStyle(workbook, currencyStyle),
+            createSalesPeakStyle(workbook, currencyStyle)
+        };
+        CellStyle[] dailyStyles = {dateStyle, numberStyle, numberStyle, currencyStyle, currencyStyle, currencyStyle};
+        CellStyle[] monthlyTotalStyles = {
+            createMonthlyTotalStyle(workbook, createDataCellStyle(workbook)),
+            createMonthlyTotalStyle(workbook, numberStyle),
+            createMonthlyTotalStyle(workbook, numberStyle),
+            createMonthlyTotalStyle(workbook, currencyStyle),
+            createMonthlyTotalStyle(workbook, currencyStyle),
+            createMonthlyTotalStyle(workbook, currencyStyle)
+        };
 
         int rowNum = 0;
 
         // Configurar ancho de columnas
         sheet.setColumnWidth(0, 18);  // Fecha
-        sheet.setColumnWidth(1, 16);  // Cant. Salidas
-        sheet.setColumnWidth(2, 16);  // Cant. Entradas
+        sheet.setColumnWidth(1, 18);  // Movimientos de venta
+        sheet.setColumnWidth(2, 20);  // Movimientos de entrada
         sheet.setColumnWidth(3, 18);  // Ventas
-        sheet.setColumnWidth(4, 20);  // Gasto Entradas
-        sheet.setColumnWidth(5, 20);  // Ganancia Neta
+        sheet.setColumnWidth(4, 22);  // Compras / entradas
+        sheet.setColumnWidth(5, 22);  // Ganancia bruta
 
         // TÍTULO
         Row titleRow = sheet.createRow(rowNum++);
         titleRow.setHeightInPoints(28);
         Cell titleCell = titleRow.createCell(0);
-        titleCell.setCellValue("FLUJO CAJA DIARIO");
+        titleCell.setCellValue("FLUJO DE CAJA DIARIO POR MES");
         titleCell.setCellStyle(titleStyle);
         sheet.addMergedRegion(new org.apache.poi.ss.util.CellRangeAddress(rowNum-1, rowNum-1, 0, 5));
 
-        rowNum++; // Espacio
+        Row noteRow = sheet.createRow(rowNum++);
+        noteRow.setHeightInPoints(30);
+        subtitleStyle.setWrapText(true);
+        Cell noteCell = noteRow.createCell(0);
+        noteCell.setCellValue("Movimientos = registros (no unidades) | Ganancia bruta = ventas menos costo vendido | Resaltado = mayor venta del mes");
+        noteCell.setCellStyle(subtitleStyle);
+        sheet.addMergedRegion(new org.apache.poi.ss.util.CellRangeAddress(rowNum - 1, rowNum - 1, 0, 5));
 
-        // Encabezados
-        Row headerRow = sheet.createRow(rowNum++);
-        headerRow.setHeightInPoints(18);
-        String[] headers = {"Día", "Cant. Salidas", "Cant. Entradas", "Ventas", "Gasto Entradas", "Ganancia Neta"};
-        
-        for (int i = 0; i < headers.length; i++) {
-            Cell cell = headerRow.createCell(i);
-            cell.setCellValue(headers[i]);
-            cell.setCellStyle(headerStyle);
-        }
+        String[] headers = {"Día", "Mov. de venta", "Mov. de entrada", "Ventas ($)", "Compras / entradas ($)", "Ganancia bruta ($)"};
 
         // Agrupar por día (filtrar transacciones sin dateTime válido)
         Map<LocalDate, List<Transaction>> transactionsByDay = activeTransactions.stream()
@@ -895,6 +914,7 @@ public class SalesReportService {
                 Collectors.toList()
             ));
 
+        Map<YearMonth, Map<LocalDate, DailyCashFlowData>> cashFlowByMonth = new TreeMap<>();
         for (Map.Entry<LocalDate, List<Transaction>> entry : transactionsByDay.entrySet()) {
             LocalDate day = entry.getKey();
             List<Transaction> dayTransactions = entry.getValue();
@@ -938,41 +958,104 @@ public class SalesReportService {
 
             BigDecimal gananciaNeta = ventas.subtract(costoVenta);
 
-            Row row = sheet.createRow(rowNum++);
-            row.setHeightInPoints(14);
-
-            Cell dayCell = row.createCell(0);
-            dayCell.setCellValue(day);
-            dayCell.setCellStyle(dateStyle);
-            addBorders(dayCell);
-            
-            Cell cantSalidasCell = row.createCell(1);
-            cantSalidasCell.setCellValue(cantSalidas);
-            cantSalidasCell.setCellStyle(numberStyle);
-            addBorders(cantSalidasCell);
-
-            Cell cantEntradasCell = row.createCell(2);
-            cantEntradasCell.setCellValue(cantEntradas);
-            cantEntradasCell.setCellStyle(numberStyle);
-            addBorders(cantEntradasCell);
-
-            Cell ventasCell = row.createCell(3);
-            ventasCell.setCellValue(ventas.doubleValue());
-            ventasCell.setCellStyle(currencyStyle);
-            addBorders(ventasCell);
-
-            Cell gastoEntradasCell = row.createCell(4);
-            gastoEntradasCell.setCellValue(gastoEntradas.doubleValue());
-            gastoEntradasCell.setCellStyle(currencyStyle);
-            addBorders(gastoEntradasCell);
-
-            Cell gananciaNetaCell = row.createCell(5);
-            gananciaNetaCell.setCellValue(gananciaNeta.doubleValue());
-            gananciaNetaCell.setCellStyle(currencyStyle);
-            addBorders(gananciaNetaCell);
+            cashFlowByMonth
+                .computeIfAbsent(YearMonth.from(day), month -> new TreeMap<>())
+                .put(day, new DailyCashFlowData(cantSalidas, cantEntradas, ventas, gastoEntradas, gananciaNeta));
         }
 
-        // Auto-ajustar columnas
+        if (cashFlowByMonth.isEmpty()) {
+            Row headerRow = sheet.createRow(rowNum++);
+            for (int i = 0; i < headers.length; i++) {
+                Cell cell = headerRow.createCell(i);
+                cell.setCellValue(headers[i]);
+                cell.setCellStyle(headerStyle);
+            }
+            Row emptyRow = sheet.createRow(rowNum++);
+            Cell emptyCell = emptyRow.createCell(0);
+            emptyCell.setCellValue("Sin movimientos para el período seleccionado");
+            emptyCell.setCellStyle(subtitleStyle);
+            sheet.addMergedRegion(new org.apache.poi.ss.util.CellRangeAddress(rowNum - 1, rowNum - 1, 0, 5));
+        }
+
+        for (Map.Entry<YearMonth, Map<LocalDate, DailyCashFlowData>> monthEntry : cashFlowByMonth.entrySet()) {
+            YearMonth month = monthEntry.getKey();
+            Map<LocalDate, DailyCashFlowData> monthDays = monthEntry.getValue();
+
+            Row monthRow = sheet.createRow(rowNum++);
+            monthRow.setHeightInPoints(20);
+            for (int i = 0; i < headers.length; i++) {
+                Cell cell = monthRow.createCell(i);
+                cell.setCellStyle(monthSectionStyle);
+            }
+            monthRow.getCell(0).setCellValue(
+                month.getMonth().getDisplayName(java.time.format.TextStyle.FULL, Locale.forLanguageTag("es"))
+                    .toUpperCase(Locale.ROOT) + " " + month.getYear()
+            );
+            sheet.addMergedRegion(new org.apache.poi.ss.util.CellRangeAddress(rowNum - 1, rowNum - 1, 0, 5));
+
+            Row headerRow = sheet.createRow(rowNum++);
+            headerRow.setHeightInPoints(24);
+            for (int i = 0; i < headers.length; i++) {
+                Cell cell = headerRow.createCell(i);
+                cell.setCellValue(headers[i]);
+                cell.setCellStyle(headerStyle);
+            }
+
+            BigDecimal highestSales = monthDays.values().stream()
+                .map(DailyCashFlowData::sales)
+                .max(BigDecimal::compareTo)
+                .orElse(BigDecimal.ZERO);
+            boolean hasSalesPeak = highestSales.compareTo(BigDecimal.ZERO) > 0;
+            int totalSalesMovements = 0;
+            int totalEntryMovements = 0;
+            BigDecimal totalSales = BigDecimal.ZERO;
+            BigDecimal totalEntryCost = BigDecimal.ZERO;
+            BigDecimal totalGrossProfit = BigDecimal.ZERO;
+
+            for (Map.Entry<LocalDate, DailyCashFlowData> dayEntry : monthDays.entrySet()) {
+                LocalDate day = dayEntry.getKey();
+                DailyCashFlowData dayData = dayEntry.getValue();
+                boolean isSalesPeak = hasSalesPeak && dayData.sales().compareTo(highestSales) == 0;
+
+                Row row = sheet.createRow(rowNum++);
+                row.setHeightInPoints(16);
+                CellStyle[] styles = isSalesPeak ? peakStyles : dailyStyles;
+                row.createCell(0).setCellValue(day);
+                row.getCell(0).setCellStyle(styles[0]);
+                row.createCell(1).setCellValue(dayData.salesMovements());
+                row.getCell(1).setCellStyle(styles[1]);
+                row.createCell(2).setCellValue(dayData.entryMovements());
+                row.getCell(2).setCellStyle(styles[2]);
+                row.createCell(3).setCellValue(dayData.sales().doubleValue());
+                row.getCell(3).setCellStyle(styles[3]);
+                row.createCell(4).setCellValue(dayData.entryCost().doubleValue());
+                row.getCell(4).setCellStyle(styles[4]);
+                row.createCell(5).setCellValue(dayData.grossProfit().doubleValue());
+                row.getCell(5).setCellStyle(styles[5]);
+
+                totalSalesMovements += dayData.salesMovements();
+                totalEntryMovements += dayData.entryMovements();
+                totalSales = totalSales.add(dayData.sales());
+                totalEntryCost = totalEntryCost.add(dayData.entryCost());
+                totalGrossProfit = totalGrossProfit.add(dayData.grossProfit());
+            }
+
+            Row totalRow = sheet.createRow(rowNum++);
+            totalRow.setHeightInPoints(18);
+            totalRow.createCell(0).setCellValue("TOTAL DEL MES");
+            totalRow.getCell(0).setCellStyle(monthlyTotalStyles[0]);
+            totalRow.createCell(1).setCellValue(totalSalesMovements);
+            totalRow.getCell(1).setCellStyle(monthlyTotalStyles[1]);
+            totalRow.createCell(2).setCellValue(totalEntryMovements);
+            totalRow.getCell(2).setCellStyle(monthlyTotalStyles[2]);
+            totalRow.createCell(3).setCellValue(totalSales.doubleValue());
+            totalRow.getCell(3).setCellStyle(monthlyTotalStyles[3]);
+            totalRow.createCell(4).setCellValue(totalEntryCost.doubleValue());
+            totalRow.getCell(4).setCellStyle(monthlyTotalStyles[4]);
+            totalRow.createCell(5).setCellValue(totalGrossProfit.doubleValue());
+            totalRow.getCell(5).setCellStyle(monthlyTotalStyles[5]);
+        }
+
         for (int i = 0; i < headers.length; i++) {
             sheet.autoSizeColumn(i);
         }
@@ -1815,7 +1898,50 @@ public class SalesReportService {
         String prioridad;
     }
 
+    private record DailyCashFlowData(
+            int salesMovements,
+            int entryMovements,
+            BigDecimal sales,
+            BigDecimal entryCost,
+            BigDecimal grossProfit) {
+    }
+
     // Estilos - LIMPIOS Y CLAROS SIN COLORES
+    private CellStyle createMonthSectionStyle(Workbook workbook) {
+        CellStyle style = createSubtitleStyle(workbook);
+        Font font = workbook.createFont();
+        font.setBold(true);
+        font.setFontHeightInPoints((short) 12);
+        font.setColor(IndexedColors.DARK_BLUE.getIndex());
+        style.setFont(font);
+        style.setFillForegroundColor(IndexedColors.LIGHT_CORNFLOWER_BLUE.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+        return style;
+    }
+
+    private CellStyle createSalesPeakStyle(Workbook workbook, CellStyle baseStyle) {
+        CellStyle style = workbook.createCellStyle();
+        style.cloneStyleFrom(baseStyle);
+        Font font = workbook.createFont();
+        font.setBold(true);
+        font.setColor(IndexedColors.DARK_GREEN.getIndex());
+        style.setFont(font);
+        style.setFillForegroundColor(IndexedColors.LIGHT_YELLOW.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+        return style;
+    }
+
+    private CellStyle createMonthlyTotalStyle(Workbook workbook, CellStyle baseStyle) {
+        CellStyle style = workbook.createCellStyle();
+        style.cloneStyleFrom(baseStyle);
+        Font font = workbook.createFont();
+        font.setBold(true);
+        style.setFont(font);
+        style.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+        return style;
+    }
+
     private CellStyle createHeaderStyle(Workbook workbook) {
         CellStyle style = workbook.createCellStyle();
         Font font = workbook.createFont();
