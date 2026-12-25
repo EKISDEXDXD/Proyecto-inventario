@@ -1102,7 +1102,10 @@ export class InventarioComponent implements OnInit, AfterViewInit {
             this.selectedProductForDescription.id,
             response.image
           );
-          this.showImageMessage(response.message, 'success');
+          const uploadMessage = response?.message
+            ? `Foto subida con éxito. ${response.message}`
+            : 'Foto subida con éxito.';
+          this.showImageMessage(uploadMessage, 'success');
           this.isUploadingImage = false;
           this.cdr.markForCheck();
         },

@@ -42,6 +42,7 @@ export class MainLayoutComponent implements HasUnsavedChanges, OnInit {
 
   ngOnInit() {
     this.isDarkMode = localStorage.getItem('darkMode') === 'true';
+    this.updatePwaThemeColor();
     this.menuService.closeMenu();
     this.updateStoreNavigation(this.router.url);
     this.router.events.subscribe(event => {
@@ -165,6 +166,14 @@ export class MainLayoutComponent implements HasUnsavedChanges, OnInit {
   toggleDarkMode() {
     this.isDarkMode = !this.isDarkMode;
     localStorage.setItem('darkMode', String(this.isDarkMode));
+    this.updatePwaThemeColor();
+  }
+
+  private updatePwaThemeColor(): void {
+    const themeColor = this.isDarkMode ? '#181818' : '#f8f9fa';
+    document.documentElement.dataset['appTheme'] = this.isDarkMode ? 'dark' : 'light';
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute('content', themeColor);
   }
 
   goToHome() {

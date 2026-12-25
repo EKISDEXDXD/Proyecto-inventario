@@ -506,16 +506,14 @@
           <!-- Instrucciones -->
           <div class="photo-instructions">
             <p>💡 Tamaño máximo: 2MB • Mínimo: 500x500px • Fondo blanco recomendado</p>
-            <p *ngIf="imageUploadMessage" class="upload-message" [ngClass]="imageUploadMessageType">
-              {{ imageUploadMessage }}
+            <p *ngIf="imageUploadMessage" class="upload-message" [ngClass]="imageUploadMessageType" role="status" aria-live="polite">
+              <i class="bx" [ngClass]="imageUploadMessageType === 'success' ? 'bx-check-circle' : 'bx-error-circle'" aria-hidden="true"></i>
+              <span>{{ imageUploadMessage }}</span>
             </p>
           </div>
         </div>
       </div>
 
-      <div class="modal-footer">
-        <button class="btn btn-secondary" (click)="closeDescriptionModal()">Cerrar</button>
-      </div>
     </div>
   </div>
 

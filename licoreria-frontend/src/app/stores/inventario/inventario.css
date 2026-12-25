@@ -784,13 +784,32 @@
 }
 
 .description-modal {
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-surface);
   border-radius: var(--radius-lg);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   max-width:450px;
   width: 100%;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  min-height: 0;
   overflow: hidden;
   animation: slideUp 0.3s ease-out;
+}
+
+.description-modal > .modal-header,
+.description-modal > .modal-footer {
+  flex: 0 0 auto;
+}
+
+.description-modal > .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 @keyframes slideUp {
@@ -1870,7 +1889,8 @@
 
   .description-modal {
     max-width: 100%;
-    max-height: 90vh;
+    max-height: min(88vh, 700px);
+    max-height: min(88dvh, 700px);
   }
 
   .modal-header {
@@ -1884,7 +1904,6 @@
 
   .modal-body {
     padding: 1rem;
-    max-height: 70vh;
   }
 
   .modal-section {
@@ -2475,14 +2494,14 @@
 
   /* Modal flotante - Ultra compacto en pantallas pequeñas */
   .description-modal-overlay {
-    padding: 0.25rem;
+    padding: 0.5rem;
   }
 
   .description-modal {
     max-width: 100%;
-    width: 90%;
-    
-    max-height: 75%;
+    width: 94%;
+    max-height: min(82vh, 640px);
+    max-height: min(82dvh, 640px);
     border-radius: 12px;
   }
 
@@ -2503,8 +2522,6 @@
 
   .modal-body {
     padding: 0.75rem;
-    max-height: 75vh;
-    overflow-y: auto;
   }
 
   .modal-section {
@@ -2904,6 +2921,9 @@
 }
 
 .upload-message {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin-top: 0.5rem;
   padding: 0.5rem 0.75rem;
   border-radius: 4px;
