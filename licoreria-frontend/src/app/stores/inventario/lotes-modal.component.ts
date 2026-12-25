@@ -284,6 +284,20 @@ export class LotesModalComponent implements OnInit, OnChanges {
     this.cdr.markForCheck();
   }
 
+  get hasMainProductName(): boolean {
+    return Boolean(this.mainProduct?.name?.trim());
+  }
+
+  useMainProductName(field: 'name' | 'description'): void {
+    const productName = this.mainProduct?.name?.trim();
+    if (!productName || this.newLoteForm[field].trim()) {
+      return;
+    }
+
+    this.newLoteForm[field] = productName;
+    this.cdr.markForCheck();
+  }
+
   isFormValid(): boolean {
     return this.newLoteForm.name.trim().length > 0 &&
            this.newLoteForm.cost > 0 &&

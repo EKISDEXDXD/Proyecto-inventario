@@ -52,10 +52,28 @@ services:
     build: ./licoreria-frontend
     image: licoreria-frontend:latest
     container_name: licoreria-frontend
-    ports:
-      - "80:80"
     depends_on:
       - backend
+    networks:
+      - licoreria-network
+    restart: unless-stopped
+
+  # ============ HTTPS REVERSE PROXY ============
+  caddy:
+    image: caddy:2-alpine
+    container_name: licoreria-caddy
+    environment:
+      DUCKDNS_DOMAIN: ${DUCKDNS_DOMAIN:-inventory-software.duckdns.org}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./licoreria-frontend/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
     networks:
       - licoreria-network
     restart: unless-stopped
@@ -98,6 +116,10 @@ services:
 # ============ VOLÚMENES ============
 volumes:
   postgres_data:
+    driver: local
+  caddy_data:
+    driver: local
+  caddy_config:
     driver: local
 
 # ============ REDES ============

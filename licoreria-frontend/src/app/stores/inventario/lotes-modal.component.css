@@ -460,6 +460,11 @@
   color: var(--text-main);
 }
 
+.field-shortcut-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
 .form-control {
   padding: 0.75rem 0.875rem;
   border: 2px solid var(--border-color);

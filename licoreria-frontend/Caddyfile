@@ -1,0 +1,7 @@
+http://173.212.244.36 {
+    reverse_proxy frontend:80
+}
+
+{$DUCKDNS_DOMAIN} {
+    reverse_proxy frontend:80
+}

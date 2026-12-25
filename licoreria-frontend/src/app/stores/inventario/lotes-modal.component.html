@@ -126,9 +126,13 @@
               id="nombre-lote"
               type="text" 
               [(ngModel)]="newLoteForm.name"
+              (focus)="useMainProductName('name')"
               placeholder="Ej: Coca-Cola (Lote 2)"
               class="form-control"
               required>
+            <small *ngIf="hasMainProductName && !newLoteForm.name.trim()" class="field-shortcut-hint">
+              Haz clic para usar el nombre del producto raíz.
+            </small>
           </div>
           
           <div class="form-group">
@@ -136,9 +140,13 @@
             <textarea 
               id="descripcion-lote"
               [(ngModel)]="newLoteForm.description"
+              (focus)="useMainProductName('description')"
               placeholder="Descripción del lote (opcional)"
               rows="2"
               class="form-control"></textarea>
+            <small *ngIf="hasMainProductName && !newLoteForm.description.trim()" class="field-shortcut-hint">
+              Haz clic para usar el nombre del producto raíz.
+            </small>
           </div>
 
           <div class="form-row">
