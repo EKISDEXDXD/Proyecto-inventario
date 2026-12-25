@@ -21,7 +21,8 @@ public class LicoreriaApplication {
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
 				registry.addMapping("/**")
-					.allowedOrigins("http://localhost", "http://localhost:4200", "http://localhost:80")
+					.allowedOrigins("http://localhost", "http://localhost:4200", "http://localhost:80",
+							"https://inventory-software.duckdns.org")
 					.allowedMethods("*")
 					.allowedHeaders("*")
 					.allowCredentials(true);
